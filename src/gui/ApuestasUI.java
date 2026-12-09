@@ -1,6 +1,8 @@
 
 package gui;
 
+import bd.Conexion;
+import bd.EliminarBase;
 import java.awt.Container;
 import java.awt.FlowLayout;
 import java.awt.event.ActionEvent;
@@ -83,12 +85,22 @@ public class ApuestasUI extends JDialog {
             }
         });
         
+        eliminarB.addActionListener(new ActionListener(){
+            public void actionPerformed(ActionEvent e) {
+                borrarBase();
+            }
+        });
         
         
     }
     
     public void crearBase() {
-        new bd.Conexion();
+        EliminarBase eb = new EliminarBase();
+        eb.EliminarBD();
+    }
+    
+    public void borrarBase() {
+        new bd.EliminarBase();
     }
     
     

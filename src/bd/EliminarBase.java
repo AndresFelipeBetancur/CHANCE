@@ -1,13 +1,24 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package bd;
 
-/**
- *
- * @author abeta
- */
-public class EliminarBase {
-    
+import java.sql.*;
+
+public class EliminarBase extends Conexion {
+
+    public EliminarBase() {
+        c = conectarServidor();
+    }
+
+    public void EliminarBD() {
+        String sql = "DROP DATABASE IF EXISTS apuestaseml";
+        PreparedStatement ps = null;
+        try {
+            ps = c.prepareCall(sql);
+            ps.executeUpdate();
+            c.close();
+        }
+        catch(Exception e) {
+            System.out.println("Error: "+e);
+        }
+    }
+
 }

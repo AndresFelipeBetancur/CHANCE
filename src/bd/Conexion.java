@@ -1,23 +1,21 @@
-
 package bd;
 
 import java.sql.*;
 
 public class Conexion {
 
-    String servidor="localhost", usuario="CUENTA_AUTORIZADA",
-           contraseña="CONTRASEÑA", bd="", puerto="3306";
+    String servidor="localhost", usuario="apuestasu",
+           contraseña="apuestas123", bd="apuestaseml", puerto="3306";
 
     Connection c;
 
     public Conexion(){
 
-        CrearBD();
     }
 
-    public Connection conectar(){
+    public Connection conectarServidor(){
 
-        String url="jdbc:mysql://"+servidor+":"+puerto+"/"+bd;
+        String url="jdbc:mysql://"+servidor+":"+puerto+"/";
         Connection con = null;
 
         try{
@@ -33,36 +31,37 @@ public class Conexion {
         return con;
     }
 
+    public Connection conectar(){
+
+        String url="jdbc:mysql://"+servidor+":"+puerto+"/"+bd;
+        Connection con = null;
+
+        try{
+            Class.forName("com.mysql.cj.jdbc.Driver").newInstance();
+            con= DriverManager.getConnection(url,usuario,contraseña);
+            System.out.println("Conectado con la base de datos");
+        }
+        catch(Exception e)
+        {
+            System.out.println("Error: "+e);
+        }
+
+        return con;
+    }
+
     public void CrearBD(){
 
         PreparedStatement ps = null;
 
         try {
 
-            c = conectar();
+            c = conectarServidor();
 
-            String sql = "CREATE USER IF NOT EXISTS 'apuestasu'@'localhost' IDENTIFIED BY 'apuestas123'";
+            String sql = "CREATE DATABASE IF NOT EXISTS apuestaseml";
             ps = c.prepareStatement(sql);
             ps.executeUpdate();
 
-            sql = "CREATE DATABASE IF NOT EXISTS apuestaseml";
-            ps = c.prepareStatement(sql);
-            ps.executeUpdate();
-
-            sql = "GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, ALTER, INDEX ON apuestaseml.* TO 'apuestasu'@'localhost'";
-            ps = c.prepareStatement(sql);
-            ps.executeUpdate();
-
-            sql = "FLUSH PRIVILEGES";
-            ps = c.prepareStatement(sql);
-            ps.executeUpdate();
-
-            ps.close();
             c.close();
-
-            usuario = "apuestasu";
-            contraseña = "apuestas123";
-            bd = "apuestaseml";
 
             c = conectar();
 

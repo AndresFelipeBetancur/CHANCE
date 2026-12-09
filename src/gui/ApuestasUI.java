@@ -1,15 +1,100 @@
 
 package gui;
 
+import java.awt.Container;
+import java.awt.FlowLayout;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.util.ArrayList;
 import javax.swing.JDialog;
+import javax.swing.JMenu;
+import javax.swing.JMenuBar;
+import javax.swing.JMenuItem;
 
+import usuarios.Usuario;
 
 public class ApuestasUI extends JDialog {
     
+    JMenuBar barra;
+    JMenu baseD, usuario, venta, busqueda, cuadre, logeo;
+    JMenuItem crearB,eliminarB,crearU,modificarU,vender,cuadreC,abrirS,cerrarS;
+    
+    
+    boolean log = false;
+    int cod = 0;
+    int codF = 0;
+    
+    ArrayList <Usuario> usuarios = new ArrayList<Usuario>();
+    
+    public ApuestasUI() {
+        setSize(500,200);
+        Container c = getContentPane();
+        setLayout(new FlowLayout());
+        
+        barra = new JMenuBar();
+        
+        setJMenuBar(barra);
+        
+        baseD = new JMenu("Base datos");
+        crearB = new JMenuItem("Crear BD");
+        eliminarB = new JMenuItem("Eliminar BD");
+        
+        usuario = new JMenu("Usuario");
+        crearU = new JMenuItem("Crear usuario");
+        modificarU = new JMenuItem("Modificar usuario");
+        
+        venta = new JMenu("Ventas");
+        vender = new JMenuItem("Vender");
+        
+        busqueda = new JMenu("Busqueda");
+        
+        cuadre = new JMenu("Cuadre caja");
+        cuadreC = new JMenuItem("Cuadre");
+        
+        logeo = new JMenu("Logeo");
+        abrirS = new JMenuItem("Abrir sesion");
+        cerrarS = new JMenuItem("Cerrar sesion");
+        
+        barra.add(baseD);
+        barra.add(usuario);
+        barra.add(venta);
+        barra.add(busqueda);
+        barra.add(cuadre);
+        barra.add(logeo);
+        
+        baseD.add(crearB);
+        baseD.add(eliminarB);
+        
+        usuario.add(crearU);
+        usuario.add(modificarU);
+        
+        venta.add(vender);
+        
+        cuadre.add(cuadreC);
+        
+        logeo.add(abrirS);
+        logeo.add(cerrarS);
+        
+        setVisible(true);
+        
+        crearB.addActionListener(new ActionListener(){
+            public void actionPerformed(ActionEvent e) {
+                crearBase();
+            }
+        });
+        
+        
+        
+    }
+    
+    public void crearBase() {
+        new bd.Conexion();
+    }
+    
     
     public static void main(String arg[]) {
-    
-}
+        new ApuestasUI();
+    }
     
 }
 

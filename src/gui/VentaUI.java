@@ -4,10 +4,13 @@
  */
 package gui;
 
-/**
- *
- * @author abeta
- */
-public class VentaUI {
-    
+import javax.swing.JDialog;
+import javax.swing.JScrollPane;
+import javax.swing.JTextArea;
+import javax.swing.JTextField;
+
+public class VentaUI extends JDialog{
+    JTextField fecha, hora, cliente, numero, valor;
+    JTextArea area;
+    JScrollPane scroll;
 }

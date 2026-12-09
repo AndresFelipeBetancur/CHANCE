@@ -95,12 +95,13 @@ public class ApuestasUI extends JDialog {
     }
     
     public void crearBase() {
-        EliminarBase eb = new EliminarBase();
-        eb.EliminarBD();
+        Conexion cn = new Conexion();
+        cn.CrearBD();
     }
     
     public void borrarBase() {
-        new bd.EliminarBase();
+        EliminarBase eb = new EliminarBase();
+        eb.EliminarBD();
     }
     
     

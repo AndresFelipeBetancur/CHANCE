@@ -1,5 +1,6 @@
 package bd;
 
+import gui.Informacion;
 import java.sql.*;
 
 public class EliminarBase extends Conexion {
@@ -9,15 +10,25 @@ public class EliminarBase extends Conexion {
     }
 
     public void EliminarBD() {
-        String sql = "DROP DATABASE IF EXISTS apuestaseml";
+        String sql = "DROP DATABASE apuestaseml";
         PreparedStatement ps = null;
         try {
             ps = c.prepareCall(sql);
             ps.executeUpdate();
             c.close();
         }
-        catch(Exception e) {
-            System.out.println("Error: "+e);
+        catch(SQLException e) {
+            if (e.getErrorCode() == 1008) {
+                Informacion in = new Informacion(null,true,"La base de datos ya esta eliminada");
+                in.setSize(300,200);
+                in.setVisible(true);
+                
+                
+                
+            } else {
+                System.out.println("Error: "+e);
+            }
+            
         }
     }
 

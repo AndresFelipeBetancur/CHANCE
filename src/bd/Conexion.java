@@ -1,6 +1,7 @@
 package bd;
 
 import java.sql.*;
+import gui.*;
 
 public class Conexion {
 
@@ -21,7 +22,7 @@ public class Conexion {
         try{
             Class.forName("com.mysql.cj.jdbc.Driver").newInstance();
             con= DriverManager.getConnection(url,usuario,contraseña);
-            System.out.println("Conectado con MySQL");
+            
         }
         catch(Exception e)
         {
@@ -57,7 +58,7 @@ public class Conexion {
 
             c = conectarServidor();
 
-            String sql = "CREATE DATABASE IF NOT EXISTS apuestaseml";
+            String sql = "CREATE DATABASE apuestaseml";
             ps = c.prepareStatement(sql);
             ps.executeUpdate();
 
@@ -114,11 +115,21 @@ public class Conexion {
             ps = c.prepareStatement(sql);
             ps.executeUpdate();
 
-            System.out.println("Todo joya");
+            
 
         }
-        catch(Exception e) {
-            System.out.println("Error: "+e);
+        catch(SQLException e) {
+            if (e.getErrorCode() == 1007) {
+                Informacion in = new Informacion(null,true,"La base de datos ya esta creada");
+                in.setSize(300,200);
+                in.setVisible(true);
+                
+                
+                
+            } else {
+                System.out.println("Error: "+e);
+            }
+            
         }
 
     }

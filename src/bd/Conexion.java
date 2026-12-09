@@ -70,7 +70,7 @@ public class Conexion {
  + "codigo INT AUTO_INCREMENT PRIMARY KEY,"
  + "nombre VARCHAR(50) NOT NULL,"
  + "apellidos VARCHAR(50) NOT NULL,"
- + "usuario VARCHAR(30) NOT NULL UNIQUE,"
+ + "usuario VARCHAR(30) NOT NULL,"
  + "contrasena VARCHAR(50) NOT NULL)";
             ps = c.prepareStatement(sql);
             ps.executeUpdate();

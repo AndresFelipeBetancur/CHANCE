@@ -91,6 +91,17 @@ public class ApuestasUI extends JDialog {
             }
         });
         
+        crearU.addActionListener(new ActionListener(){
+            public void actionPerformed(ActionEvent e) {
+                crearUsuario();
+            }
+        });
+        
+        modificarU.addActionListener(new ActionListener(){
+            public void actionPerformed(ActionEvent e) {
+                modificarUsuario();
+            }
+        });
         
     }
     
@@ -102,6 +113,24 @@ public class ApuestasUI extends JDialog {
     public void borrarBase() {
         EliminarBase eb = new EliminarBase();
         eb.EliminarBD();
+    }
+    
+    public void crearUsuario() {
+        CrearUsuarioUI cu = new CrearUsuarioUI(null,true,cod);
+        cu.setSize(400,400);
+        cu.setVisible(true);
+        if (cu.u != null) {
+            
+            usuarios.add(cu.u);
+            cod = cod + 1;
+        }
+    }
+    
+    public void modificarUsuario() {
+        ModificarUsuarioUI mu = new ModificarUsuarioUI(null,true);
+        mu.setSize(400,400);
+        mu.setVisible(true);
+        
     }
     
     

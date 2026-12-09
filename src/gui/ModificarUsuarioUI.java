@@ -4,10 +4,120 @@
  */
 package gui;
 
+import java.awt.Container;
+import java.awt.FlowLayout;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import javax.swing.JButton;
+import javax.swing.JDialog;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JTextField;
+import usuarios.*;
+import bd.*;
 /**
  *
  * @author abeta
  */
-public class ModificarUsuarioUI {
+public class ModificarUsuarioUI extends JDialog {
+    Usuario u;
+    JLabel msj,codL,nomL, apeL, usuarioL, contraseñaL;
+    JTextField codT,nomT, apeT, usuarioT, contraseñaT;
+    JButton buscar,guardar;
     
+    public ModificarUsuarioUI(JFrame f, boolean modal) {
+        super(f,modal);
+        
+        Container c = getContentPane();
+        setLayout(new FlowLayout());
+        
+        msj = new JLabel("");
+        
+        codL = new JLabel("Codigo");
+        nomL = new JLabel("Nombre");
+        apeL = new JLabel("Apellido");
+        usuarioL = new JLabel("Usuario");
+        contraseñaL = new JLabel("Contraseña");
+        
+        codT = new JTextField(15);
+        nomT = new JTextField(30);
+        apeT = new JTextField(30);
+        usuarioT = new JTextField(30);
+        contraseñaT = new JTextField(30);
+        
+        guardar = new JButton("Guardar");
+        buscar = new JButton("Buscar");
+        
+        c.add(msj);
+        
+        c.add(codL);
+        c.add(codT);
+        c.add(buscar);
+        
+        c.add(nomL);
+        c.add(nomT);
+        
+        c.add(apeL);
+        c.add(apeT);
+        
+        c.add(usuarioL);
+        c.add(usuarioT);
+        
+        c.add(contraseñaL);
+        c.add(contraseñaT);
+        
+        c.add(guardar);
+        
+        guardar.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+               Modificar(codT,nomT,apeT,usuarioT,contraseñaT);
+               
+           } 
+        });
+        
+        buscar.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+               Buscar(codT,nomT,apeT,usuarioT,contraseñaT);
+               
+           } 
+        });
+        
+        
+    }
+    
+    public void Buscar (JTextField codT,JTextField nomT, JTextField apeT, JTextField usuarioT, JTextField contraseñaT ) {
+        
+        u = new Usuario();
+        
+        Usuariobd ub = new Usuariobd();
+        ub.buscarUsuario(u,codT,nomT,apeT,usuarioT,contraseñaT);
+        
+    }
+    
+    
+    
+    public void Modificar(JTextField codT,JTextField nomT, JTextField apeT, JTextField usuarioT, JTextField contraseñaT ) {
+        String nombre = nomT.getText();
+        String apellido = apeT.getText();
+        String usuario = usuarioT.getText();
+        String contraseña = contraseñaT.getText();
+        
+        boolean bandera = true;
+        
+        if (nombre.length() < 1 || apellido.length() < 1 || usuario.length() < 1 || contraseña.length() < 1) {
+            bandera = false;
+        }
+        
+        if (bandera == true) {
+            Usuariobd ub = new Usuariobd();
+            if (ub.modificarUsuario(msj, u, codT, nomT, apeT, usuarioT, contraseñaT)) {
+                Informacion in = new Informacion(null,true,"Se modifico al usuario correctamente.");
+                in.setSize(300,200);
+                in.setVisible(true);
+            }
+            
+            
+        }
+        dispose();
+    }
 }

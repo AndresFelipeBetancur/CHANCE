@@ -4,10 +4,96 @@
  */
 package gui;
 
+import java.awt.Container;
+import java.awt.FlowLayout;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import javax.swing.JButton;
+import javax.swing.JDialog;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JTextField;
+import usuarios.*;
+import bd.*;
 /**
  *
  * @author abeta
  */
-public class CrearUsuarioUI {
+public class CrearUsuarioUI extends JDialog {
+    Usuario u;
+    JLabel nomL, apeL, usuarioL, contraseñaL;
+    JTextField nomT, apeT, usuarioT, contraseñaT;
+    JButton guardar;
     
+    public CrearUsuarioUI(JFrame f, boolean modal, int cod) {
+        super(f,modal);
+        
+        Container c = getContentPane();
+        setLayout(new FlowLayout());
+        
+        
+        nomL = new JLabel("Nombre");
+        apeL = new JLabel("Apellido");
+        usuarioL = new JLabel("Usuario");
+        contraseñaL = new JLabel("Contraseña");
+        
+        nomT = new JTextField(30);
+        apeT = new JTextField(30);
+        usuarioT = new JTextField(30);
+        contraseñaT = new JTextField(30);
+        
+        guardar = new JButton("Guardar");
+        
+        c.add(nomL);
+        c.add(nomT);
+        
+        c.add(apeL);
+        c.add(apeT);
+        
+        c.add(usuarioL);
+        c.add(usuarioT);
+        
+        c.add(contraseñaL);
+        c.add(contraseñaT);
+        
+        c.add(guardar);
+        
+        guardar.addActionListener(new ActionListener() {
+            
+            
+            
+            public void actionPerformed(ActionEvent e) {
+               Guardar(cod,nomT,apeT,usuarioT,contraseñaT);
+               
+           } 
+        });
+    }
+    
+    
+    public void Guardar (int cod, JTextField nomT, JTextField apeT, JTextField usuarioT, JTextField contraseñaT) {
+        String nombre = nomT.getText();
+        String apellido = apeT.getText();
+        String usuario = usuarioT.getText();
+        String contraseña = contraseñaT.getText();
+        
+        u = new Usuario();
+        u.setCodigo(cod);
+        u.setNombre(nombre);
+        u.setApellidos(apellido);
+        u.setUsuario(usuario);
+        u.setContraseña(contraseña);
+        
+        Usuariobd ub = new Usuariobd();
+        ub.guardarUsuario(u);
+        
+        Informacion in = new Informacion(null, true, "El usuario se creo correctamente.");
+        in.setSize(300,200);
+        in.setVisible(true);
+                        
+        dispose();
+        
+        
+        
+        
+    }
 }

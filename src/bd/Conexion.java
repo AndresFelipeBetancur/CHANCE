@@ -6,14 +6,20 @@ import gui.*;
 public class Conexion {
 
     String servidor="localhost", usuario="apuestasu",
-           contraseña="apuestas123", bd="apuestaseml", puerto="3306";
-
+           contraseña="apuestas123", bd="", puerto="3306";
+    
+    String nombreBD;
+    
     Connection c;
 
     public Conexion(){
 
     }
 
+    public String getNombreBD() {
+        return nombreBD;
+    }
+    
     public Connection conectarServidor(){
 
         String url="jdbc:mysql://"+servidor+":"+puerto+"/";
@@ -32,8 +38,8 @@ public class Conexion {
         return con;
     }
 
-    public Connection conectar(){
-
+    public Connection conectar(String nombre){
+        bd = nombre;
         String url="jdbc:mysql://"+servidor+":"+puerto+"/"+bd;
         Connection con = null;
 
@@ -50,21 +56,22 @@ public class Conexion {
         return con;
     }
 
-    public void CrearBD(){
-
+    public void CrearBD(String nombre){
+        bd = nombre;
         PreparedStatement ps = null;
-
+        
+        
         try {
 
             c = conectarServidor();
 
-            String sql = "CREATE DATABASE apuestaseml";
+            String sql = "CREATE DATABASE "+bd;
             ps = c.prepareStatement(sql);
             ps.executeUpdate();
 
             c.close();
 
-            c = conectar();
+            c = conectar(bd);
 
             sql = "CREATE TABLE IF NOT EXISTS usuario ("
  + "codigo INT AUTO_INCREMENT PRIMARY KEY,"

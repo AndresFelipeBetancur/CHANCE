@@ -25,7 +25,8 @@ public class CrearUsuarioUI extends JDialog {
     JTextField nomT, apeT, usuarioT, contraseñaT;
     JButton guardar;
     
-    public CrearUsuarioUI(JFrame f, boolean modal, int cod) {
+    
+    public CrearUsuarioUI(JFrame f, boolean modal, int cod, String nombreBD) {
         super(f,modal);
         
         Container c = getContentPane();
@@ -63,14 +64,14 @@ public class CrearUsuarioUI extends JDialog {
             
             
             public void actionPerformed(ActionEvent e) {
-               Guardar(cod,nomT,apeT,usuarioT,contraseñaT);
+               Guardar(cod,nomT,apeT,usuarioT,contraseñaT,nombreBD);
                
            } 
         });
     }
     
     
-    public void Guardar (int cod, JTextField nomT, JTextField apeT, JTextField usuarioT, JTextField contraseñaT) {
+    public void Guardar (int cod, JTextField nomT, JTextField apeT, JTextField usuarioT, JTextField contraseñaT,String nombreBD) {
         String nombre = nomT.getText();
         String apellido = apeT.getText();
         String usuario = usuarioT.getText();
@@ -83,7 +84,7 @@ public class CrearUsuarioUI extends JDialog {
         u.setUsuario(usuario);
         u.setContraseña(contraseña);
         
-        Usuariobd ub = new Usuariobd();
+        Usuariobd ub = new Usuariobd(nombreBD);
         ub.guardarUsuario(u);
         
         Informacion in = new Informacion(null, true, "El usuario se creo correctamente.");

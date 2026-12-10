@@ -24,7 +24,7 @@ public class LogueoUI extends JDialog {
     JButton Buscar;
     int codigoVendedor = 999;
     
-    public LogueoUI(JFrame f, boolean modal) {
+    public LogueoUI(JFrame f, boolean modal, String nombreBD) {
         super(f,modal);
         
         Container c = getContentPane();
@@ -50,16 +50,16 @@ public class LogueoUI extends JDialog {
         Buscar.addActionListener(new ActionListener(){
             public void actionPerformed(ActionEvent e){
             
-                buscarUsuario(usuarioT);
+                buscarUsuario(usuarioT,nombreBD);
             
             }
         });
         
     }
     
-    public void buscarUsuario(JTextField usuario) {
+    public void buscarUsuario(JTextField usuario,String nombreBD) {
         String usuarion = usuario.getText();
-        Usuariobd bu = new Usuariobd();
+        Usuariobd bu = new Usuariobd(nombreBD);
         if (bu.loguearUsuario(msj, usuarioT, contraseñaT)) {
             codigoVendedor = bu.getCodigoUsuario();
         } 

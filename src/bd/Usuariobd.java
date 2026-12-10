@@ -17,8 +17,8 @@ public class Usuariobd extends Conexion {
     Connection c;
     boolean logueo = false;
     int codigoUsuario = 999;
-    public Usuariobd() {
-        c = conectar();
+    public Usuariobd(String nombre) {
+        c = conectar(nombre);
     }
     
     public int getCodigoUsuario() {

@@ -9,8 +9,8 @@ public class EliminarBase extends Conexion {
         c = conectarServidor();
     }
 
-    public void EliminarBD() {
-        String sql = "DROP DATABASE apuestaseml";
+    public void EliminarBD(String nombre) {
+        String sql = "DROP DATABASE "+nombre;
         PreparedStatement ps = null;
         try {
             ps = c.prepareCall(sql);

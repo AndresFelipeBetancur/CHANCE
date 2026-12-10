@@ -25,7 +25,7 @@ public class ModificarUsuarioUI extends JDialog {
     JTextField codT,nomT, apeT, usuarioT, contraseñaT;
     JButton buscar,guardar;
     
-    public ModificarUsuarioUI(JFrame f, boolean modal) {
+    public ModificarUsuarioUI(JFrame f, boolean modal,String nombreBD) {
         super(f,modal);
         
         Container c = getContentPane();
@@ -70,14 +70,14 @@ public class ModificarUsuarioUI extends JDialog {
         
         guardar.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
-               Modificar(codT,nomT,apeT,usuarioT,contraseñaT);
+               Modificar(codT,nomT,apeT,usuarioT,contraseñaT,nombreBD);
                
            } 
         });
         
         buscar.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
-               Buscar(codT,nomT,apeT,usuarioT,contraseñaT);
+               Buscar(codT,nomT,apeT,usuarioT,contraseñaT,nombreBD);
                
            } 
         });
@@ -85,18 +85,18 @@ public class ModificarUsuarioUI extends JDialog {
         
     }
     
-    public void Buscar (JTextField codT,JTextField nomT, JTextField apeT, JTextField usuarioT, JTextField contraseñaT ) {
+    public void Buscar (JTextField codT,JTextField nomT, JTextField apeT, JTextField usuarioT, JTextField contraseñaT,String nombreBD) {
         
         u = new Usuario();
         
-        Usuariobd ub = new Usuariobd();
+        Usuariobd ub = new Usuariobd(nombreBD);
         ub.buscarUsuario(u,codT,nomT,apeT,usuarioT,contraseñaT);
         
     }
     
     
     
-    public void Modificar(JTextField codT,JTextField nomT, JTextField apeT, JTextField usuarioT, JTextField contraseñaT ) {
+    public void Modificar(JTextField codT,JTextField nomT, JTextField apeT, JTextField usuarioT, JTextField contraseñaT,String nombreBD ) {
         String nombre = nomT.getText();
         String apellido = apeT.getText();
         String usuario = usuarioT.getText();
@@ -109,7 +109,7 @@ public class ModificarUsuarioUI extends JDialog {
         }
         
         if (bandera == true) {
-            Usuariobd ub = new Usuariobd();
+            Usuariobd ub = new Usuariobd(nombreBD);
             if (ub.modificarUsuario(msj, u, codT, nomT, apeT, usuarioT, contraseñaT)) {
                 Informacion in = new Informacion(null,true,"Se modifico al usuario correctamente.");
                 in.setSize(300,200);

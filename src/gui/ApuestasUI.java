@@ -26,6 +26,10 @@ public class ApuestasUI extends JDialog {
     int usuarioIniciado = 999;
     int cod = 0;
     int codF = 0;
+    String root = "";
+    String contraseñaMSQL = "";
+    boolean inicio = false;
+    String nombreBD = "";
     
     ArrayList <Usuario> usuarios = new ArrayList<Usuario>();
     
@@ -80,6 +84,10 @@ public class ApuestasUI extends JDialog {
         
         setVisible(true);
         
+        funcionInicial();
+        
+        
+        
         crearB.addActionListener(new ActionListener(){
             public void actionPerformed(ActionEvent e) {
                 crearBase();
@@ -112,42 +120,107 @@ public class ApuestasUI extends JDialog {
         
     }
     
+    public void funcionInicial() {
+       
+        if (inicio == false) {
+        ConfiguracionInicial ci = new ConfiguracionInicial(null, true);
+        ci.setSize(400,400);
+        ci.setVisible(true);
+            
+        root = ci.usuario.getText();
+        contraseñaMSQL = new String(ci.contraseña.getText());
+            
+        inicio = ci.valido;
+            
+        }
+        
+        
+    }
+    
     public void crearBase() {
-        Conexion cn = new Conexion();
-        cn.CrearBD();
+        if (inicio == false) {
+            funcionInicial();
+        }
+        
+        CrearBaseUI cb = new CrearBaseUI(null,true);
+        cb.setSize(400,400);
+        cb.setVisible(true);
+        if (cb != null) {
+            nombreBD = cb.nombreB.getText();
+        }
+        
+        
+       
     }
     
     public void borrarBase() {
+        if (inicio == false) {
+            funcionInicial();
+        }
+        
         EliminarBase eb = new EliminarBase();
-        eb.EliminarBD();
+        eb.EliminarBD(nombreBD);
     }
     
     public void crearUsuario() {
-        CrearUsuarioUI cu = new CrearUsuarioUI(null,true,cod);
-        cu.setSize(400,400);
-        cu.setVisible(true);
-        if (cu.u != null) {
-            
-            usuarios.add(cu.u);
-            cod = cod + 1;
+        
+        if (inicio == false) {
+            funcionInicial();
         }
+        
+        if (nombreBD == "") {
+            Informacion in = new Informacion(null,true,"Primero debe crear la base de datos :)");
+        } else {
+            CrearUsuarioUI cu = new CrearUsuarioUI(null,true,cod,nombreBD);
+            cu.setSize(400,400);
+            cu.setVisible(true);
+            if (cu.u != null) {
+
+                usuarios.add(cu.u);
+                cod = cod + 1;
+            }
+        }
+        
+        
     }
     
     public void modificarUsuario() {
-        ModificarUsuarioUI mu = new ModificarUsuarioUI(null,true);
-        mu.setSize(400,400);
-        mu.setVisible(true);
+        
+        if (inicio == false) {
+            funcionInicial();
+        }
+        
+        if (nombreBD == "") {
+            Informacion in = new Informacion(null,true,"Primero debe crear la base de datos :)");
+        } else {
+            ModificarUsuarioUI mu = new ModificarUsuarioUI(null,true,nombreBD);
+            mu.setSize(400,400);
+            mu.setVisible(true);
+        }
+        
+       
         
     }
     
     public void loguearUsuario() {
-        LogueoUI lu = new LogueoUI(null,true);
+        
+        if (inicio == false) {
+            funcionInicial();
+        }
+        
+        if (nombreBD == "") {
+            Informacion in = new Informacion(null,true,"Primero debe crear la base de datos :)");
+        } else {
+            
+        LogueoUI lu = new LogueoUI(null,true,nombreBD);
         lu.setSize(400,400);
         lu.setVisible(true);
         if (lu.codigoVendedor != 999) {
             log = true;
             usuarioIniciado = lu.codigoVendedor;
         }
+        }
+        
     }
     
     

@@ -1,13 +1,116 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package gui;
 
-/**
- *
- * @author abeta
- */
-public class BuscarFacturaUI {
-    
+import java.awt.Container;
+import java.awt.FlowLayout;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import javax.swing.JButton;
+import javax.swing.JDialog;
+import javax.swing.JLabel;
+import javax.swing.JScrollPane;
+import javax.swing.JTextArea;
+import javax.swing.JTextField;
+
+public class BuscarFacturaUI extends JDialog {
+
+    JLabel codigoL, avisoL;
+    JTextField codigoT;
+
+    JButton buscar, nuevo, cerrar;
+
+    JTextArea area;
+    JScrollPane scroll;
+
+    public BuscarFacturaUI(JDialog f, boolean modal) {
+        super(f, modal);
+
+        Container c = getContentPane();
+        setLayout(new FlowLayout());
+
+        codigoL = new JLabel("Numero de factura");
+        codigoT = new JTextField(15);
+
+        buscar = new JButton("Buscar");
+        nuevo = new JButton("Nuevo");
+        cerrar = new JButton("Cerrar");
+
+        area = new JTextArea(15, 38);
+        area.setEditable(false);
+
+        scroll = new JScrollPane(area);
+
+        avisoL = new JLabel(" ");
+
+        c.add(codigoL);
+        c.add(codigoT);
+        c.add(buscar);
+        c.add(scroll);
+        c.add(nuevo);
+        c.add(cerrar);
+        c.add(avisoL);
+
+        buscar.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                buscarFactura();
+            }
+        });
+
+        codigoT.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                buscarFactura();
+            }
+        });
+
+        nuevo.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                codigoT.setText("");
+                area.setText("");
+                avisoL.setText(" ");
+            }
+        });
+
+        cerrar.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                dispose();
+            }
+        });
+
+        setTitle("Buscar factura");
+        setSize(450, 400);
+        setLocationRelativeTo(null);
+    }
+
+    public void buscarFactura() {
+        String codigo = codigoT.getText().trim();
+
+        if (codigo.equals("")) {
+            avisoL.setText("Ingrese el numero de factura.");
+            return;
+        }
+
+        if (!esNumero(codigo)) {
+            avisoL.setText("El codigo debe ser numerico.");
+            return;
+        }
+
+        area.setText("");
+
+        avisoL.setText("Falta conectar la busqueda a la BD.");
+
+        System.out.println("Buscar factura: " + codigo);
+    }
+
+    public boolean esNumero(String dato) {
+        if (dato.length() == 0) {
+            return false;
+        }
+
+        for (int i = 0; i < dato.length(); i++) {
+            if (!Character.isDigit(dato.charAt(i))) {
+                return false;
+            }
+        }
+
+        return true;
+    }
 }

@@ -23,6 +23,7 @@ public class ApuestasUI extends JDialog {
     
     
     boolean log = false;
+    int usuarioIniciado = 999;
     int cod = 0;
     int codF = 0;
     
@@ -103,6 +104,12 @@ public class ApuestasUI extends JDialog {
             }
         });
         
+        abrirS.addActionListener(new ActionListener(){
+            public void actionPerformed(ActionEvent e) {
+                loguearUsuario();
+            }
+        });
+        
     }
     
     public void crearBase() {
@@ -131,6 +138,16 @@ public class ApuestasUI extends JDialog {
         mu.setSize(400,400);
         mu.setVisible(true);
         
+    }
+    
+    public void loguearUsuario() {
+        LogueoUI lu = new LogueoUI(null,true);
+        lu.setSize(400,400);
+        lu.setVisible(true);
+        if (lu.codigoVendedor != 999) {
+            log = true;
+            usuarioIniciado = lu.codigoVendedor;
+        }
     }
     
     

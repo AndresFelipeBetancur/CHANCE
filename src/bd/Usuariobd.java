@@ -15,8 +15,14 @@ import gui.*;
 
 public class Usuariobd extends Conexion {
     Connection c;
+    boolean logueo = false;
+    int codigoUsuario = 999;
     public Usuariobd() {
         c = conectar();
+    }
+    
+    public int getCodigoUsuario() {
+        return codigoUsuario;
     }
     
     public void guardarUsuario(Usuario usuario) {
@@ -101,6 +107,38 @@ public class Usuariobd extends Conexion {
         
         return existe;
         
+    }
+    
+    public boolean loguearUsuario(JLabel msj, JTextField usuario, JTextField contraseña) {
+        String usuarion = usuario.getText();
+        String contraseñan = contraseña.getText();
+        
+        
+        String sql = "SELECT * FROM usuario WHERE usuario ='"+usuarion+"' AND contrasena ='"+contraseñan+"'";
+        ResultSet rs = null;
+        PreparedStatement ps = null;
+        
+        try {
+            Statement stm = c.createStatement();
+            rs = stm.executeQuery(sql);
+            logueo = rs.next();
+            
+            if (logueo) {
+                codigoUsuario = rs.getInt("codigo");
+                c.close();
+                logueo = true;
+                msj.setText("Esta registrado.");
+            } else {
+                msj.setText("No esta registrado");
+            }
+            
+        } catch (Exception e) {
+            System.out.println("Error "+e);
+            logueo = false;
+        }
+        
+        
+        return logueo;
     }
     
 }

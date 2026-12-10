@@ -4,10 +4,67 @@
  */
 package gui;
 
+import java.awt.Container;
+import java.awt.FlowLayout;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import javax.swing.JButton;
+import javax.swing.JDialog;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JTextField;
+import bd.*;
 /**
  *
  * @author abeta
  */
-public class LogueoUI {
+public class LogueoUI extends JDialog {
+    JLabel usuario, contraseña, aviso, msj;
+    JTextField usuarioT,contraseñaT;
+    JButton Buscar;
+    int codigoVendedor = 999;
+    
+    public LogueoUI(JFrame f, boolean modal) {
+        super(f,modal);
+        
+        Container c = getContentPane();
+        c.setLayout(new FlowLayout());
+        
+        usuario = new JLabel("Usuario");
+        contraseña = new JLabel("Contraseña");
+        aviso = new JLabel("Aviso");
+        msj = new JLabel("");
+        Buscar = new JButton("Buscar");
+        
+        usuarioT = new JTextField(20);
+        contraseñaT = new JTextField(20);
+        
+        c.add(usuario);
+        c.add(usuarioT);
+        c.add(contraseña);
+        c.add(contraseñaT);
+        c.add(Buscar);
+        c.add(aviso);
+        c.add(msj);
+        
+        Buscar.addActionListener(new ActionListener(){
+            public void actionPerformed(ActionEvent e){
+            
+                buscarUsuario(usuarioT);
+            
+            }
+        });
+        
+    }
+    
+    public void buscarUsuario(JTextField usuario) {
+        String usuarion = usuario.getText();
+        Usuariobd bu = new Usuariobd();
+        if (bu.loguearUsuario(msj, usuarioT, contraseñaT)) {
+            codigoVendedor = bu.getCodigoUsuario();
+        } 
+        
+    }
+    
     
 }

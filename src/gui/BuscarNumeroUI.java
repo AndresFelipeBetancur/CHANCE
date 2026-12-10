@@ -92,13 +92,11 @@ public class BuscarNumeroUI extends JDialog {
         String numero = numeroT.getText().trim();
         String fecha = fechaT.getText().trim();
 
-        if (numero.length() != 4 || !esNumero(numero)) {
-            avisoL.setText("El numero ganador debe tener 4 cifras.");
+        if (numero.length() != 4 || !esNumero(numero)) {avisoL.setText("El numero ganador debe tener 4 cifras.");
             return;
         }
 
-        if (fecha.equals("")) {
-            avisoL.setText("Ingrese la fecha.");
+        if (fecha.equals("")) {avisoL.setText("Ingrese la fecha.");
             return;
         }
 

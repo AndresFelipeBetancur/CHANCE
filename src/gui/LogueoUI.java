@@ -22,7 +22,7 @@ public class LogueoUI extends JDialog {
     JLabel usuario, contraseña, aviso, msj;
     JTextField usuarioT,contraseñaT;
     JButton Buscar;
-    int codigoVendedor = 999;
+    int codigoVendedor = -1;
     
     public LogueoUI(JFrame f, boolean modal, String nombreBD) {
         super(f,modal);
@@ -62,7 +62,13 @@ public class LogueoUI extends JDialog {
         Usuariobd bu = new Usuariobd(nombreBD);
         if (bu.loguearUsuario(msj, usuarioT, contraseñaT)) {
             codigoVendedor = bu.getCodigoUsuario();
+            Informacion in = new Informacion(null,true,"El usuario se logueo con exito, ya puedes usar la app ");
+            in.setSize(400,200);
+            in.setVisible(true);
         } 
+        
+        
+        
         
     }
     

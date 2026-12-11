@@ -15,6 +15,9 @@ import javax.swing.JLabel;
 import javax.swing.JTextField;
 import usuarios.*;
 import bd.*;
+import java.util.ArrayList;
+
+
 /**
  *
  * @author abeta
@@ -25,7 +28,7 @@ public class ModificarUsuarioUI extends JDialog {
     JTextField codT,nomT, apeT, usuarioT, contraseñaT;
     JButton buscar,guardar;
     
-    public ModificarUsuarioUI(JFrame f, boolean modal,String nombreBD) {
+    public  ModificarUsuarioUI(JFrame f, boolean modal,String nombreBD, ArrayList<Usuario> usuarios) {
         super(f,modal);
         
         Container c = getContentPane();
@@ -70,7 +73,7 @@ public class ModificarUsuarioUI extends JDialog {
         
         guardar.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
-               Modificar(codT,nomT,apeT,usuarioT,contraseñaT,nombreBD);
+               Modificar(codT,nomT,apeT,usuarioT,contraseñaT,nombreBD,usuarios);
                
            } 
         });
@@ -96,21 +99,34 @@ public class ModificarUsuarioUI extends JDialog {
     
     
     
-    public void Modificar(JTextField codT,JTextField nomT, JTextField apeT, JTextField usuarioT, JTextField contraseñaT,String nombreBD ) {
+    public void Modificar(JTextField codT,JTextField nomT, JTextField apeT, JTextField usuarioT, JTextField contraseñaT,String nombreBD, ArrayList<Usuario> usuarios ) {
+        
+        u = new Usuario();
+        
         String nombre = nomT.getText();
         String apellido = apeT.getText();
-        String usuario = usuarioT.getText();
+        String usuariom = usuarioT.getText();
         String contraseña = contraseñaT.getText();
         
         boolean bandera = true;
         
-        if (nombre.length() < 1 || apellido.length() < 1 || usuario.length() < 1 || contraseña.length() < 1) {
+        if (nombre.length() < 1 || apellido.length() < 1 || usuariom.length() < 1 || contraseña.length() < 1) {
             bandera = false;
         }
         
         if (bandera == true) {
             Usuariobd ub = new Usuariobd(nombreBD);
             if (ub.modificarUsuario(msj, u, codT, nomT, apeT, usuarioT, contraseñaT)) {
+                
+                for (Usuario i: usuarios) {
+                    i.setNombre(nombre);
+                    i.setApellidos(apellido);
+                    i.setUsuario(usuariom);
+                    i.setContraseña(contraseña);
+                    
+                }
+                
+                
                 Informacion in = new Informacion(null,true,"Se modifico al usuario correctamente.");
                 in.setSize(300,200);
                 in.setVisible(true);
@@ -118,6 +134,13 @@ public class ModificarUsuarioUI extends JDialog {
             
             
         }
+        
+        if (bandera == false) {
+            Informacion in = new Informacion(null,true,"No se pudo modificar al usuario, ingrese datos validos.");
+            in.setSize(300,200);
+            in.setVisible(true);
+        }
+        
         dispose();
     }
 }

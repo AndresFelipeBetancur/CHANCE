@@ -15,7 +15,10 @@ public class CrearBaseUI extends JDialog {
     JLabel titulo,msj;
     JButton guardar,cerrar;
     JTextField nombreB;
-    public CrearBaseUI (JFrame f, boolean modal) {
+    
+    String nombreBD = "";
+    
+    public CrearBaseUI (JFrame f, boolean modal,String nombreBD) {
         super(f,modal);
         Container c = getContentPane();
         setLayout(new FlowLayout());
@@ -33,24 +36,29 @@ public class CrearBaseUI extends JDialog {
             
             
             public void actionPerformed(ActionEvent e) {
-                CrearBD(nombreB);
+                CrearBD(nombreB,nombreBD);
                 
             } 
         });
         
     }
     
-    public void CrearBD(JTextField nombreB) {
+    public void CrearBD(JTextField nombreB,String nombreBD) {
         if(nombreB.getText().length() > 1) {
                     
-            String nombreBase = nombreB.getText();
+            nombreBD = nombreB.getText();
             
             Conexion cn = new Conexion();
-            cn.CrearBD(nombreBase);
+            cn.CrearBD(nombreBD);
+            this.nombreBD = nombreBD;
+            Informacion in = new Informacion(null,true,"La base de datos fue creada con exito. ");
+            in.setSize(300,200);
+            in.setVisible(true);
+            
             dispose();
                     
         } else {
-            msj.setText("Nombre no valido");
+            msj.setText("Nombre no valido ");
           }
     }
     

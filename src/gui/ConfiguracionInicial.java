@@ -19,12 +19,8 @@ public class ConfiguracionInicial extends JDialog {
     JButton aceptar, cerrar;
     
     boolean valido = false;
-
-    public boolean getValido(){
-        return valido;
-    }
     
-    public ConfiguracionInicial (JFrame f, boolean modal) {
+    public ConfiguracionInicial (JFrame f, boolean modal, boolean valido) {
         
         super(f,modal);
         
@@ -56,7 +52,7 @@ public class ConfiguracionInicial extends JDialog {
         aceptar.addActionListener(new ActionListener() {
             
             public void actionPerformed(ActionEvent e) {
-                crearUsuario();
+                crearUsuario(valido);
                 
             } 
             
@@ -73,7 +69,7 @@ public class ConfiguracionInicial extends JDialog {
         
     }
     
-    public void crearUsuario(){
+    public void crearUsuario(boolean valido){
         
         String url="jdbc:mysql://localhost:3306/";
         Connection con = null;
@@ -94,6 +90,7 @@ public class ConfiguracionInicial extends JDialog {
             
             con.close();
             valido = true;
+            this.valido = valido;
             dispose();
         }
         catch(Exception e)

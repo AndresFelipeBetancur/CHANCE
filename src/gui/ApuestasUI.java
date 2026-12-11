@@ -23,11 +23,10 @@ public class ApuestasUI extends JDialog {
     
     
     boolean log = false;
-    int usuarioIniciado = 999;
+    int usuarioIniciado = -1;
     int cod = 0;
     int codF = 0;
-    String root = "";
-    String contraseñaMSQL = "";
+    
     boolean inicio = false;
     String nombreBD = "";
     
@@ -118,18 +117,21 @@ public class ApuestasUI extends JDialog {
             }
         });
         
+        cerrarS.addActionListener(new ActionListener(){
+            public void actionPerformed(ActionEvent e) {
+                cerrarSesionU();
+            }
+        });
+        
     }
     
     public void funcionInicial() {
        
         if (inicio == false) {
-        ConfiguracionInicial ci = new ConfiguracionInicial(null, true);
+        ConfiguracionInicial ci = new ConfiguracionInicial(null, true,inicio);
         ci.setSize(400,400);
         ci.setVisible(true);
-            
-        root = ci.usuario.getText();
-        contraseñaMSQL = new String(ci.contraseña.getText());
-            
+         
         inicio = ci.valido;
             
         }
@@ -142,11 +144,11 @@ public class ApuestasUI extends JDialog {
             funcionInicial();
         }
         
-        CrearBaseUI cb = new CrearBaseUI(null,true);
+        CrearBaseUI cb = new CrearBaseUI(null,true,nombreBD);
         cb.setSize(400,400);
         cb.setVisible(true);
         if (cb != null) {
-            nombreBD = cb.nombreB.getText();
+            nombreBD = cb.nombreBD;
         }
         
         
@@ -193,7 +195,7 @@ public class ApuestasUI extends JDialog {
         if (nombreBD == "") {
             Informacion in = new Informacion(null,true,"Primero debe crear la base de datos :)");
         } else {
-            ModificarUsuarioUI mu = new ModificarUsuarioUI(null,true,nombreBD);
+            ModificarUsuarioUI mu = new ModificarUsuarioUI(null,true,nombreBD,usuarios);
             mu.setSize(400,400);
             mu.setVisible(true);
         }
@@ -210,6 +212,8 @@ public class ApuestasUI extends JDialog {
         
         if (nombreBD == "") {
             Informacion in = new Informacion(null,true,"Primero debe crear la base de datos :)");
+            in.setSize(200,200);
+            in.setVisible(true);
         } else {
             
         LogueoUI lu = new LogueoUI(null,true,nombreBD);
@@ -221,6 +225,10 @@ public class ApuestasUI extends JDialog {
         }
         }
         
+    }
+    
+    public void cerrarSesionU () {
+        log = false;
     }
     
     

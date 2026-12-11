@@ -72,26 +72,40 @@ public class CrearUsuarioUI extends JDialog {
     
     
     public void Guardar (int cod, JTextField nomT, JTextField apeT, JTextField usuarioT, JTextField contraseñaT,String nombreBD) {
+        
+        boolean bandera = false;
+        
         String nombre = nomT.getText();
         String apellido = apeT.getText();
         String usuario = usuarioT.getText();
         String contraseña = contraseñaT.getText();
         
-        u = new Usuario();
-        u.setCodigo(cod);
-        u.setNombre(nombre);
-        u.setApellidos(apellido);
-        u.setUsuario(usuario);
-        u.setContraseña(contraseña);
+        if (nombre.length() < 1 || apellido.length() < 1 || usuario.length() < 1 || contraseña.length() < 1) {
+            bandera = false;
+        }
         
-        Usuariobd ub = new Usuariobd(nombreBD);
-        ub.guardarUsuario(u);
+        if (bandera == true) {
+            u = new Usuario();
+            u.setCodigo(cod);
+            u.setNombre(nombre);
+            u.setApellidos(apellido);
+            u.setUsuario(usuario);
+            u.setContraseña(contraseña);
+
+            Usuariobd ub = new Usuariobd(nombreBD);
+            ub.guardarUsuario(u);
+
+            Informacion in = new Informacion(null, true, "El usuario se creo correctamente.");
+            in.setSize(300,200);
+            in.setVisible(true);
+
+            dispose();
+        } else {
+            Informacion in = new Informacion(null, true, "No se pudo crear al usuario..");
+            in.setSize(300,200);
+            in.setVisible(true);
+        }
         
-        Informacion in = new Informacion(null, true, "El usuario se creo correctamente.");
-        in.setSize(300,200);
-        in.setVisible(true);
-                        
-        dispose();
         
         
         

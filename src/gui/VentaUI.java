@@ -152,7 +152,7 @@ public class VentaUI extends JDialog {
 
         setTitle("Ventas");
         setSize(500, 450);
-        setLocationRelativeTo(null);
+        setLocation(200, 150);
     }
 
     public void actualizarFechaHora() {
@@ -166,22 +166,18 @@ public class VentaUI extends JDialog {
         String numerosTexto = numeroT.getText().trim();
         String valoresTexto = valorT.getText().trim();
 
-        if (numerosTexto.equals("") || valoresTexto.equals("")
-                || clienteT.getText().trim().equals("")) {
-            avisoL.setText("Complete cliente, numeros y valores.");
+        if (numerosTexto.equals("") || valoresTexto.equals("")|| clienteT.getText().trim().equals("")) {avisoL.setText("Complete cliente, numeros y valores.");
             return;
         }
 
         String[] numeros = numerosTexto.split("\\+");
         String[] valores = valoresTexto.split("\\+");
 
-        if (numeros.length != valores.length) {
-            avisoL.setText("Cada numero debe tener un valor.");
+        if (numeros.length != valores.length) {avisoL.setText("Cada numero debe tener un valor.");
             return;
         }
 
-        if (numeros.length + modelo.getRowCount() > 10) {
-            avisoL.setText("La venta permite maximo 10 numeros.");
+        if (numeros.length + modelo.getRowCount() > 10) {avisoL.setText("La venta permite maximo 10 numeros.");
             return;
         }
 
@@ -191,36 +187,24 @@ public class VentaUI extends JDialog {
             numeros[i] = numeros[i].trim();
             valores[i] = valores[i].trim();
 
-            if (!(numeros[i].length() == 3 || numeros[i].length() == 4)
-                    || !esNumero(numeros[i])) {
-                avisoL.setText("Cada numero debe tener 3 o 4 cifras.");
+            if (!(numeros[i].length() == 3 || numeros[i].length() == 4)|| !esNumero(numeros[i])) {avisoL.setText("Cada numero debe tener 3 o 4 cifras.");
                 return;
             }
 
-            if (!esNumero(valores[i])) {
-                avisoL.setText("Los valores deben ser numeros enteros.");
+            if (!esNumero(valores[i])) {avisoL.setText("Los valores deben ser numeros enteros.");
                 return;
             }
 
             valoresNumericos[i] = Integer.parseInt(valores[i]);
 
-            if (valoresNumericos[i] <= 0) {
-                avisoL.setText("El valor debe ser mayor que cero.");
+            if (valoresNumericos[i] <= 0) {avisoL.setText("El valor debe ser mayor que cero.");
                 return;
             }
         }
 
-        for (int i = 0; i < numeros.length; i++) {
-            /*
-             * El impuesto se debe consultar en la base de datos
-             * segun la configuracion de premios por peso apostado.
-             * Por ahora queda en cero mientras se conecta la BD.
-             */
-            int impuesto = 0;
+        for (int i = 0; i < numeros.length; i++) {int impuesto = 0;
 
-            modelo.addRow(new Object[] {
-                numeros[i], valoresNumericos[i], impuesto, Boolean.FALSE
-            });
+            modelo.addRow(new Object[] {numeros[i], valoresNumericos[i], impuesto, Boolean.FALSE});
         }
 
         numeroT.setText("");
@@ -245,11 +229,9 @@ public class VentaUI extends JDialog {
     }
 
     public void eliminarNumeros() {
-        for (int i = modelo.getRowCount() - 1; i >= 0; i--) {
-            Object seleccionado = modelo.getValueAt(i, 3);
+        for (int i = modelo.getRowCount() - 1; i >= 0; i--) {Object seleccionado = modelo.getValueAt(i, 3);
 
-            if (Boolean.TRUE.equals(seleccionado)) {
-                modelo.removeRow(i);
+            if (Boolean.TRUE.equals(seleccionado)) {modelo.removeRow(i);
             }
         }
 
@@ -261,23 +243,18 @@ public class VentaUI extends JDialog {
         int subtotal = 0;
         int impuesto = 0;
 
-        for (int i = 0; i < modelo.getRowCount(); i++) {
-            subtotal = subtotal + Integer.parseInt(
-                    modelo.getValueAt(i, 1).toString());
+        for (int i = 0; i < modelo.getRowCount(); i++) {subtotal = subtotal + Integer.parseInt(modelo.getValueAt(i, 1).toString());
 
-            impuesto = impuesto + Integer.parseInt(
-                    modelo.getValueAt(i, 2).toString());
+            impuesto = impuesto + Integer.parseInt(modelo.getValueAt(i, 2).toString());
         }
 
-        subtotalT.setText(String.valueOf(subtotal));
-        impuestoT.setText(String.valueOf(impuesto));
-        totalT.setText(String.valueOf(subtotal + impuesto));
+        subtotalT.setText("" + subtotal);
+        impuestoT.setText("" + impuesto);
+        totalT.setText("" + (subtotal + impuesto));
     }
 
     public void guardarVenta() {
-        if (clienteT.getText().trim().equals("")
-                || modelo.getRowCount() == 0) {
-            avisoL.setText("Ingrese el cliente y agregue numeros.");
+        if (clienteT.getText().trim().equals("")|| modelo.getRowCount() == 0) {avisoL.setText("Ingrese el cliente y agregue numeros.");
             return;
         }
 

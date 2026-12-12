@@ -18,9 +18,9 @@ import usuarios.Usuario;
 public class ApuestasUI extends JDialog {
     
     JMenuBar barra;
-    JMenu baseD, usuario, venta, busqueda, cuadre, logeo;
-    JMenuItem crearB,eliminarB,crearU,modificarU,vender,cuadreC,abrirS,cerrarS;
-    
+    JMenu baseD, usuario, venta, busqueda, cuadre, logeo, premios;
+    JMenuItem crearB,eliminarB,crearU,modificarU,vender,busquef,busquen,cuadreC,abrirS,cerrarS;
+    JMenuItem premio, premioMayor;
     
     boolean log = false;
     int usuarioIniciado = -1;
@@ -53,9 +53,16 @@ public class ApuestasUI extends JDialog {
         vender = new JMenuItem("Vender");
         
         busqueda = new JMenu("Busqueda");
+        busquef = new JMenuItem("Busqueda de Factura");
+        busquen= new JMenuItem ("Buscqueda de Numero");
+        
         
         cuadre = new JMenu("Cuadre caja");
         cuadreC = new JMenuItem("Cuadre");
+        
+        premios = new JMenu("Premios");
+        premio = new JMenuItem("Premio");
+        premioMayor = new JMenuItem("Premio Mayor");
         
         logeo = new JMenu("Logeo");
         abrirS = new JMenuItem("Abrir sesion");
@@ -75,6 +82,8 @@ public class ApuestasUI extends JDialog {
         usuario.add(modificarU);
         
         venta.add(vender);
+        busqueda.add(busquef);
+        busqueda.add(busquen);
         
         cuadre.add(cuadreC);
         
@@ -123,6 +132,49 @@ public class ApuestasUI extends JDialog {
             }
         });
         
+         // Evento para realizar ventas
+        vender.addActionListener(new ActionListener(){
+            public void actionPerformed(ActionEvent e) {
+                abrirVentas();
+            }
+        });
+        
+        // Evento para buscar facturas
+        busquef.addActionListener(new ActionListener(){
+            public void actionPerformed(ActionEvent e) {
+                abrirBuscarFactura();
+            }
+        });
+        
+        // Evento para buscar numeros
+        busquen.addActionListener(new ActionListener(){
+            public void actionPerformed(ActionEvent e) {
+                abrirBuscarNumero();
+            }
+        });
+        
+        // Evento para el cuadre de caja
+        cuadreC.addActionListener(new ActionListener(){
+            public void actionPerformed(ActionEvent e) {
+                abrirCuadreCaja();
+            }
+        });
+        
+        // Evento para configurar premios
+        premio.addActionListener(new ActionListener(){
+            public void actionPerformed(ActionEvent e) {
+                abrirPremio();
+            }
+        });
+        
+        // Evento para premio mayor
+        premioMayor.addActionListener(new ActionListener(){
+            public void actionPerformed(ActionEvent e) {
+                abrirPremioMayor();
+            }
+        });
+        
+   
     }
     
     public void funcionInicial() {
@@ -225,6 +277,61 @@ public class ApuestasUI extends JDialog {
         }
         }
         
+    }
+    
+   
+    public void abrirVentas() {
+        
+        if (log == false) {
+            Informacion in = new Informacion(null,true,"Primero debe abrir sesion.");
+            in.setSize(250,200);
+            in.setVisible(true);
+            return;
+        }
+        
+        VentaUI v = new VentaUI(this,true,usuarioIniciado);
+        v.setSize(500,500);
+        v.setVisible(true);
+    }
+    
+    
+    public void abrirBuscarFactura() {
+        
+        BuscarFacturaUI bf = new BuscarFacturaUI(this,true);
+        bf.setSize(500,400);
+        bf.setVisible(true);
+    }
+    
+    
+    public void abrirBuscarNumero() {
+        
+        BuscarNumeroUI bn = new BuscarNumeroUI(this,true);
+        bn.setSize(500,400);
+        bn.setVisible(true);
+    }
+    
+    
+    public void abrirCuadreCaja() {
+        
+        CuadreCajaUI cc = new CuadreCajaUI(this,true);
+        cc.setSize(400,300);
+        cc.setVisible(true);
+    }
+    
+   
+    public void abrirPremio() {
+        
+        Premio p = new Premio();
+        p.setSize(350,300);
+        p.setVisible(true);
+    }
+    
+    
+    public void abrirPremioMayor() {
+        
+        PremioMayorUI pm = new PremioMayorUI();
+        pm.setSize(400,450);
+        pm.setVisible(true);
     }
     
     public void cerrarSesionU () {

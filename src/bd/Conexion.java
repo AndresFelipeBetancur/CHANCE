@@ -73,65 +73,67 @@ public class Conexion {
 
             c = conectar(bd);
 
+            
             sql = "CREATE TABLE IF NOT EXISTS usuario ("
- + "codigo INT AUTO_INCREMENT PRIMARY KEY,"
- + "nombre VARCHAR(50) NOT NULL,"
- + "apellidos VARCHAR(50) NOT NULL,"
- + "usuario VARCHAR(30) NOT NULL,"
- + "contrasena VARCHAR(50) NOT NULL)";
-            ps = c.prepareStatement(sql);
-            ps.executeUpdate();
-
-            sql = "CREATE TABLE IF NOT EXISTS premio_peso ("
- + "cifras INT PRIMARY KEY,"
- + "premio DECIMAL(12,2) NOT NULL,"
- + "impuesto DECIMAL(5,2) NOT NULL)";
-            ps = c.prepareStatement(sql);
-            ps.executeUpdate();
-
-            sql = "INSERT IGNORE INTO premio_peso (cifras, premio, impuesto) VALUES (4, 5000, 10), (3, 2500, 5)";
-            ps = c.prepareStatement(sql);
-            ps.executeUpdate();
-
-            sql = "CREATE TABLE IF NOT EXISTS venta ("
- + "factura INT AUTO_INCREMENT PRIMARY KEY,"
- + "fecha DATE NOT NULL,"
- + "hora TIME NOT NULL,"
- + "cliente VARCHAR(100) NOT NULL,"
- + "codigo_usuario INT NOT NULL,"
- + "subtotal DECIMAL(12,2) NOT NULL,"
- + "impuesto DECIMAL(12,2) NOT NULL,"
- + "total DECIMAL(12,2) NOT NULL,"
- + "FOREIGN KEY (codigo_usuario) REFERENCES usuario(codigo))";
-            ps = c.prepareStatement(sql);
-            ps.executeUpdate();
-
-            sql = "CREATE TABLE IF NOT EXISTS detalle_venta ("
- + "id INT AUTO_INCREMENT PRIMARY KEY,"
- + "factura INT NOT NULL,"
- + "numero VARCHAR(4) NOT NULL,"
- + "valor DECIMAL(12,2) NOT NULL,"
- + "impuesto DECIMAL(12,2) NOT NULL,"
- + "FOREIGN KEY (factura) REFERENCES venta(factura) ON DELETE CASCADE)";
-            ps = c.prepareStatement(sql);
-            ps.executeUpdate();
-
-            sql = "CREATE TABLE IF NOT EXISTS premio_mayor ("
- + "fecha DATE PRIMARY KEY,"
- + "numero CHAR(4) NOT NULL)";
++ "codigo INT AUTO_INCREMENT PRIMARY KEY,"
++ "nombre VARCHAR(50) NOT NULL,"
++ "apellidos VARCHAR(50) NOT NULL,"
++ "usuario VARCHAR(30) NOT NULL,"
++ "contrasena VARCHAR(50) NOT NULL)";
             ps = c.prepareStatement(sql);
             ps.executeUpdate();
 
             
+            sql = "CREATE TABLE IF NOT EXISTS premio_peso ("
++ "cifras INT PRIMARY KEY,"
++ "premio DECIMAL(12,2) NOT NULL,"
++ "impuesto DECIMAL(5,2) NOT NULL)";
+            ps = c.prepareStatement(sql);
+            ps.executeUpdate();
+
+            sql = "INSERT INTO premio_peso (cifras, premio, impuesto) VALUES (4, 5000, 10), (3, 2500, 5)";
+            ps = c.prepareStatement(sql);
+            ps.executeUpdate();
+
+            
+            sql = "CREATE TABLE IF NOT EXISTS venta ("
++ "factura INT AUTO_INCREMENT PRIMARY KEY,"
++ "fecha DATE NOT NULL,"
++ "hora TIME NOT NULL,"
++ "cliente VARCHAR(100) NOT NULL,"
++ "codigo_usuario INT NOT NULL,"
++ "subtotal DECIMAL(12,2) NOT NULL,"
++ "impuesto DECIMAL(12,2) NOT NULL,"
++ "total DECIMAL(12,2) NOT NULL,"
++ "FOREIGN KEY (codigo_usuario) REFERENCES usuario(codigo))";
+            ps = c.prepareStatement(sql);
+            ps.executeUpdate();
+
+            
+            sql = "CREATE TABLE IF NOT EXISTS detalle_venta ("
++ "id INT AUTO_INCREMENT PRIMARY KEY,"
++ "factura INT NOT NULL,"
++ "numero VARCHAR(4) NOT NULL,"
++ "valor DECIMAL(12,2) NOT NULL,"
++ "impuesto DECIMAL(12,2) NOT NULL,"
++ "FOREIGN KEY (factura) REFERENCES venta(factura) ON DELETE CASCADE)";
+            ps = c.prepareStatement(sql);
+            ps.executeUpdate();
+
+            
+            sql = "CREATE TABLE IF NOT EXISTS premio_mayor ("
++ "fecha DATE PRIMARY KEY,"
++ "numero CHAR(4) NOT NULL)";
+            ps = c.prepareStatement(sql);
+            ps.executeUpdate();
 
         }
+        
         catch(SQLException e) {
             if (e.getErrorCode() == 1007) {
-                Informacion in = new Informacion(null,true,"La base de datos ya esta creada");
+                Informacion in = new Informacion(null,true,"La base de datos ya esta creada. ");
                 in.setSize(300,200);
                 in.setVisible(true);
-                
-                
                 
             } else {
                 System.out.println("Error: "+e);

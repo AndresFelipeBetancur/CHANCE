@@ -16,7 +16,7 @@ import gui.*;
 public class Usuariobd extends Conexion {
     Connection c;
     boolean logueo = false;
-    int codigoUsuario = 999;
+    int codigoUsuario = -1;
     public Usuariobd(String nombre) {
         c = conectar(nombre);
     }
@@ -45,22 +45,25 @@ public class Usuariobd extends Conexion {
     }
     
     public void buscarUsuario(Usuario usuario, JTextField codT,JTextField nomT, JTextField apeT, JTextField usuarioT, JTextField contraseñaT) {
+        
         int codigo = Integer.parseInt(codT.getText());
         String sql = "SELECT * FROM usuario WHERE codigo ='"+codigo+"'";
         ResultSet rs = null;
-        PreparedStatement ps = null;
+        
 
         try {
             Statement stm = c.createStatement();
             rs = stm.executeQuery(sql);
-            if (rs.next()) {
+            if (rs.next() == true) {
+                
                 nomT.setText(rs.getString("nombre"));
                 apeT.setText(rs.getString("apellidos"));
                 usuarioT.setText(rs.getString("usuario"));
                 contraseñaT.setText(rs.getString("contrasena"));
+                
             } else {
                 Informacion in = new Informacion(null,true,"Usuario no encontrado");
-                in.setSize(200,200);
+                in.setSize(300,200);
                 in.setVisible(true);
             }
 
@@ -82,7 +85,7 @@ public class Usuariobd extends Conexion {
             rs = stm.executeQuery(sql);
             existe = rs.next();
             
-            if (existe) {
+            if (existe == true) {
                 String nombre = nomT.getText();
                 String apellidos = apeT.getText();
                 String usuarion = usuarioT.getText();
@@ -96,6 +99,8 @@ public class Usuariobd extends Conexion {
                 ps.setInt(5, codigo);
                 ps.executeUpdate();
                 c.close();
+                
+                
             } else {
                 msj.setText("No se encontro al usuario con el codigo: "+codigo);
             }
@@ -127,9 +132,9 @@ public class Usuariobd extends Conexion {
                 codigoUsuario = rs.getInt("codigo");
                 c.close();
                 logueo = true;
-                msj.setText("Esta registrado.");
+                msj.setText("Esta registrado. ");
             } else {
-                msj.setText("No esta registrado");
+                msj.setText("No esta registrado ");
             }
             
         } catch (Exception e) {

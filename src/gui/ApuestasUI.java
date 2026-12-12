@@ -212,8 +212,20 @@ public class ApuestasUI extends JDialog {
             funcionInicial();
         }
         
-        EliminarBase eb = new EliminarBase();
-        eb.EliminarBD(nombreBD);
+        if (nombreBD.equals("")) {
+            Informacion in = new Informacion(null,true,"Primero debe crear la base de datos :)");
+            in.setSize(300,200);
+            in.setVisible(true);
+           
+            
+        } else {
+            EliminarBase eb = new EliminarBase();
+            eb.EliminarBD(nombreBD);
+            Informacion in = new Informacion(null,true,"La base de datos fue eliminada :(");
+            in.setSize(300,200);
+            in.setVisible(true);
+        }
+          
     }
     
     public void crearUsuario() {
@@ -222,8 +234,10 @@ public class ApuestasUI extends JDialog {
             funcionInicial();
         }
         
-        if (nombreBD == "") {
+        if (nombreBD.equals("")) {
             Informacion in = new Informacion(null,true,"Primero debe crear la base de datos :)");
+            in.setSize(300,200);
+            in.setVisible(true);
         } else {
             CrearUsuarioUI cu = new CrearUsuarioUI(null,true,cod,nombreBD);
             cu.setSize(400,400);
@@ -244,8 +258,10 @@ public class ApuestasUI extends JDialog {
             funcionInicial();
         }
         
-        if (nombreBD == "") {
+        if (nombreBD.equals("")) {
             Informacion in = new Informacion(null,true,"Primero debe crear la base de datos :)");
+            in.setSize(300,200);
+            in.setVisible(true);
         } else {
             ModificarUsuarioUI mu = new ModificarUsuarioUI(null,true,nombreBD,usuarios);
             mu.setSize(400,400);
@@ -262,7 +278,7 @@ public class ApuestasUI extends JDialog {
             funcionInicial();
         }
         
-        if (nombreBD == "") {
+        if (nombreBD.equals("")) {
             Informacion in = new Informacion(null,true,"Primero debe crear la base de datos :)");
             in.setSize(200,200);
             in.setVisible(true);
@@ -271,7 +287,7 @@ public class ApuestasUI extends JDialog {
         LogueoUI lu = new LogueoUI(null,true,nombreBD);
         lu.setSize(400,400);
         lu.setVisible(true);
-        if (lu.codigoVendedor != 999) {
+        if (lu.codigoVendedor != -1) {
             log = true;
             usuarioIniciado = lu.codigoVendedor;
         }

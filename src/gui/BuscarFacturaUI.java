@@ -83,13 +83,11 @@ public class BuscarFacturaUI extends JDialog {
     public void buscarFactura() {
         String codigo = codigoT.getText().trim();
 
-        if (codigo.equals("")) {
-            avisoL.setText("Ingrese el numero de factura.");
+        if (codigo.equals("")) {avisoL.setText("Ingrese el numero de factura.");
             return;
         }
 
-        if (!esNumero(codigo)) {
-            avisoL.setText("El codigo debe ser numerico.");
+        if (!esNumero(codigo)) {avisoL.setText("El codigo debe ser numerico.");
             return;
         }
 

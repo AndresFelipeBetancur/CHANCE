@@ -73,7 +73,7 @@ public class CrearUsuarioUI extends JDialog {
     
     public void Guardar (int cod, JTextField nomT, JTextField apeT, JTextField usuarioT, JTextField contraseñaT,String nombreBD) {
         
-        boolean bandera = false;
+        boolean bandera = true;
         
         String nombre = nomT.getText();
         String apellido = apeT.getText();

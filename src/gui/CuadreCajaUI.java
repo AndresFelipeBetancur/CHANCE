@@ -1,9 +1,13 @@
 package gui;
 
+import bd.ConsultasBD;
 import java.awt.Container;
 import java.awt.FlowLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Date;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JDialog;
@@ -20,8 +24,14 @@ public class CuadreCajaUI extends JDialog {
 
     JButton buscar, buscarTodos, cerrar;
 
-    public CuadreCajaUI(JDialog f, boolean modal) {
+    String nombreBD;
+    ConsultasBD consultas;
+
+    public CuadreCajaUI(JDialog f, boolean modal, String nombreBD) {
         super(f, modal);
+
+        this.nombreBD = nombreBD;
+        consultas = new ConsultasBD(nombreBD);
 
         Container c = getContentPane();
         setLayout(new FlowLayout());
@@ -32,6 +42,12 @@ public class CuadreCajaUI extends JDialog {
         vendedorL = new JLabel("Vendedor");
 
         vendedorC = new JComboBox<String>();
+
+        ArrayList<String> vendedores = consultas.obtenerVendedores();
+
+        for (int i = 0; i < vendedores.size(); i++) {
+            vendedorC.addItem(vendedores.get(i));
+        }
 
         cantidadL = new JLabel("Cantidad de ventas");
         cantidadT = new JTextField("0", 10);
@@ -80,6 +96,7 @@ public class CuadreCajaUI extends JDialog {
 
         cerrar.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
+                consultas.cerrarConexion();
                 dispose();
             }
         });
@@ -89,15 +106,12 @@ public class CuadreCajaUI extends JDialog {
         setLocationRelativeTo(null);
     }
 
-    public void agregarVendedor(String nombre) {
-        vendedorC.addItem(nombre);
-    }
-
     public void buscarVentas() {
+
         String fecha = fechaT.getText().trim();
 
-        if (fecha.equals("")) {
-            avisoL.setText("Ingrese la fecha.");
+        if (!validarFecha(fecha)) {
+            avisoL.setText("Ingrese una fecha valida.");
             return;
         }
 
@@ -106,28 +120,57 @@ public class CuadreCajaUI extends JDialog {
             return;
         }
 
-        cantidadT.setText("0");
-        totalT.setText("0");
+        String vendedor = vendedorC.getSelectedItem().toString();
 
-        avisoL.setText("Falta conectar la consulta a la BD.");
+        int posicion = vendedor.indexOf(" - ");
 
-        System.out.println("Vendedor: " + vendedorC.getSelectedItem());
-        System.out.println("Fecha: " + fecha);
+        int codigo = Integer.parseInt(vendedor.substring(0, posicion));
+
+        String[] datos = consultas.buscarCuadreVendedor(fecha, codigo);
+
+        cantidadT.setText(datos[0]);
+        totalT.setText(datos[1]);
+
+        if (datos[0].equals("Error")) {
+            avisoL.setText("Error al consultar las ventas.");
+        } else {
+            avisoL.setText("Cuadre del vendedor realizado.");
+        }
     }
 
     public void buscarTodasLasVentas() {
+
         String fecha = fechaT.getText().trim();
 
-        if (fecha.equals("")) {
-            avisoL.setText("Ingrese la fecha.");
+        if (!validarFecha(fecha)) {
+            avisoL.setText("Ingrese una fecha valida.");
             return;
         }
 
-        cantidadT.setText("0");
-        totalT.setText("0");
+        String[] datos = consultas.buscarCuadreTodos(fecha);
 
-        avisoL.setText("Falta conectar la consulta a la BD.");
+        cantidadT.setText(datos[0]);
+        totalT.setText(datos[1]);
 
-        System.out.println("Buscar todas las ventas del dia: " + fecha);
+        if (datos[0].equals("Error")) {
+            avisoL.setText("Error al consultar las ventas.");
+        } else {
+            avisoL.setText("Cuadre general realizado.");
+        }
+    }
+
+    public boolean validarFecha(String fecha) {
+
+        try {
+            SimpleDateFormat formato = new SimpleDateFormat("dd-MM-yyyy");
+            formato.setLenient(false);
+
+            Date fechaConvertida = formato.parse(fecha);
+
+            return true;
+
+        } catch (Exception e) {
+            return false;
+        }
     }
 }

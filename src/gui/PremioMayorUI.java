@@ -19,10 +19,10 @@ public class PremioMayorUI extends JDialog {
 
     JTextArea resultadoA;
 
-    public PremioMayorUI(String nombre) {
-
-        setTitle("Premio Mayor");
-        setSize(400, 450);
+    public PremioMayorUI(JFrame f, boolean modal,String nombre) {
+        
+        super(f,modal);
+        
 
         c = getContentPane();
         c.setLayout(new FlowLayout());
@@ -112,15 +112,15 @@ public class PremioMayorUI extends JDialog {
         
         
 
-        setVisible(true);
+        
     }
 
    
 
     public void guardarGanador(String nombre, JTextField fechaT, JTextField numeroT, JLabel avisoL) {
 
-        String fecha = fechaT.getText().trim();
-        String numero = numeroT.getText().trim();
+        String fecha = fechaT.getText();
+        String numero = numeroT.getText();
 
         if (fecha.equals("") || numero.equals("")) {
             avisoL.setText("Complete la fecha y el numero.");
@@ -155,9 +155,11 @@ public class PremioMayorUI extends JDialog {
     }
 
     public void modificarGanador(String nombre, JTextField fechaT, JTextField numeroT, JLabel avisoL) {
-
-        String fecha = fechaT.getText().trim();
-        String numero = numeroT.getText().trim();
+        
+        
+        
+        String fecha = fechaT.getText();
+        String numero = numeroT.getText();
 
         if (fecha.equals("") || numero.equals("")) {
             avisoL.setText("Ingrese la fecha y el nuevo numero.");
@@ -191,8 +193,8 @@ public class PremioMayorUI extends JDialog {
 
     public void buscarGanadores(String nombre, JTextField inicioT,JLabel avisoL) {
 
-        String inicio = inicioT.getText().trim();
-        String fin = finT.getText().trim();
+        String inicio = inicioT.getText();
+        String fin = finT.getText();
 
         if (inicio.equals("") || fin.equals("")) {
             avisoL.setText("Ingrese las dos fechas.");

@@ -9,7 +9,7 @@ public class ResultadosUI extends JDialog {
 
     Container c;
 
-    JLabel tituloL, fechaL, totalL, avisoL;
+    JLabel tituloL, fechaL, ganadorL, totalL, avisoL;
 
     JTextField fechaT;
 
@@ -18,8 +18,10 @@ public class ResultadosUI extends JDialog {
     JTable tabla;
     DefaultTableModel modelo;
 
-    public ResultadosUI(String nombre) {
-
+    public ResultadosUI(JFrame f, boolean modal,String nombre) {
+        
+        super(f,modal);
+        
         setTitle("Resultados");
         setSize(500, 400);
 
@@ -48,6 +50,8 @@ public class ResultadosUI extends JDialog {
         
         scroll.setPreferredSize(new Dimension(450,200));
 
+        ganadorL = new JLabel("Numero ganador: ");
+
         totalL = new JLabel("Total a pagar: 0");
 
         avisoL = new JLabel(" ");
@@ -58,6 +62,8 @@ public class ResultadosUI extends JDialog {
         c.add(fechaT);
 
         c.add(buscarB);
+
+        c.add(ganadorL);
 
         c.add(scroll);
 
@@ -102,7 +108,7 @@ public class ResultadosUI extends JDialog {
         avisoL.setText(" ");
 
         Premiobd pb = new Premiobd(nombre);
-        pb.buscarResultados(fecha, modelo, totalL, avisoL);
+        pb.buscarResultados(fecha, modelo, ganadorL, totalL, avisoL);
         
     }
 }

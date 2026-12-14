@@ -160,7 +160,7 @@ public class Premiobd extends Conexion {
         
     }
     
-    public void buscarResultados(String fecha, DefaultTableModel modelo, JLabel totalL, JLabel avisoL) {
+    public void buscarResultados(String fecha, DefaultTableModel modelo, JLabel ganadorL, JLabel totalL, JLabel avisoL) {
         
         
         try {
@@ -172,11 +172,13 @@ public class Premiobd extends Conexion {
             ResultSet rs = ps.executeQuery();
             
             modelo.setRowCount(0);
+            ganadorL.setText("Numero ganador: ");
             double total = 0;
             
             if (rs.next()) {
                 
                 String ganador = rs.getString("numero");
+                ganadorL.setText("Numero ganador: " + ganador);
                 
                 sql = "SELECT * FROM venta, detalle_venta WHERE venta.factura=detalle_venta.factura AND fecha=? AND (numero=? OR numero=?)";
                 ps = c.prepareCall(sql);

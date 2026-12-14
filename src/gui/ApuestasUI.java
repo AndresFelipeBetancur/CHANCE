@@ -289,7 +289,7 @@ public class ApuestasUI extends JDialog {
             return;
         }
         
-        VentaUI v = new VentaUI(this,true,usuarioIniciado);
+        VentaUI v = new VentaUI(this,true,usuarioIniciado,nombreBD);
         v.setSize(500,500);
         v.setVisible(true);
     }

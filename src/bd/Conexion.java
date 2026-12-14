@@ -9,7 +9,6 @@ public class Conexion {
            contraseña="apuestas123", bd="", puerto="3306";
     
     String nombreBD;
-    
     Connection c;
 
     public Conexion(){
@@ -19,6 +18,7 @@ public class Conexion {
     public String getNombreBD() {
         return nombreBD;
     }
+   
     
     public Connection conectarServidor(){
 

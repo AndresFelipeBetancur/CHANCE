@@ -4,7 +4,7 @@
  */
 
 package gui;
-
+import bd.VentasBD;
 import java.awt.Container;
 import java.awt.FlowLayout;
 import java.awt.event.ActionEvent;
@@ -32,14 +32,14 @@ public class VentaUI extends JDialog {
     JTable tabla;
     DefaultTableModel modelo;
     JScrollPane scroll;
-
+    String nombreBD;
     int codigoVendedor;
 
-    public VentaUI(JDialog f, boolean modal, int cod) {
+    public VentaUI(JDialog f, boolean modal, int cod, String nombreBD) {
         super(f, modal);
 
         codigoVendedor = cod;
-
+        this.nombreBD = nombreBD;
         Container c = getContentPane();
         setLayout(new FlowLayout());
 
@@ -258,9 +258,23 @@ public class VentaUI extends JDialog {
             return;
         }
 
-        avisoL.setText("Falta conectar el guardado a la BD.");
+        VentasBD ventas = new VentasBD(nombreBD);
 
-        System.out.println("Vendedor: " + codigoVendedor);
-        System.out.println("Pendiente: guardar factura y detalle.");
+        boolean guardado = ventas.guardarVenta(
+            fechaT.getText(),
+            horaT.getText(),
+            clienteT.getText(),
+            codigoVendedor,
+            modelo,
+            Integer.parseInt(subtotalT.getText()),
+            Integer.parseInt(impuestoT.getText()),
+            Integer.parseInt(totalT.getText())
+        );
+
+        if (guardado) {
+            avisoL.setText("Venta guardada correctamente.");
+        } else {
+            avisoL.setText("Error al guardar la venta. Revise la consola.");
+        }
     }
 }

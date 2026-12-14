@@ -1,5 +1,7 @@
+
 package gui;
 
+import bd.ConsultasBD;
 import java.awt.Container;
 import java.awt.FlowLayout;
 import java.awt.event.ActionEvent;
@@ -21,8 +23,14 @@ public class BuscarFacturaUI extends JDialog {
     JTextArea area;
     JScrollPane scroll;
 
-    public BuscarFacturaUI(JDialog f, boolean modal) {
+    String nombreBD;
+    ConsultasBD consultas;
+
+    public BuscarFacturaUI(JDialog f, boolean modal, String nombreBD) {
         super(f, modal);
+
+        this.nombreBD = nombreBD;
+        consultas = new ConsultasBD(nombreBD);
 
         Container c = getContentPane();
         setLayout(new FlowLayout());
@@ -71,6 +79,7 @@ public class BuscarFacturaUI extends JDialog {
 
         cerrar.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
+                consultas.cerrarConexion();
                 dispose();
             }
         });
@@ -81,24 +90,29 @@ public class BuscarFacturaUI extends JDialog {
     }
 
     public void buscarFactura() {
+
         String codigo = codigoT.getText().trim();
 
-        if (codigo.equals("")) {avisoL.setText("Ingrese el numero de factura.");
+        if (codigo.equals("")) {
+            avisoL.setText("Ingrese el numero de factura.");
             return;
         }
 
-        if (!esNumero(codigo)) {avisoL.setText("El codigo debe ser numerico.");
+        if (!esNumero(codigo)) {
+            avisoL.setText("El codigo debe ser numerico.");
             return;
         }
 
-        area.setText("");
+        int factura = Integer.parseInt(codigo);
 
-        avisoL.setText("Falta conectar la busqueda a la BD.");
+        String resultado = consultas.buscarFactura(factura);
 
-        System.out.println("Buscar factura: " + codigo);
+        area.setText(resultado);
+        avisoL.setText("Busqueda finalizada.");
     }
 
     public boolean esNumero(String dato) {
+
         if (dato.length() == 0) {
             return false;
         }

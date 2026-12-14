@@ -1,5 +1,7 @@
+
 package gui;
 
+import bd.ConsultasBD;
 import java.awt.Container;
 import java.awt.FlowLayout;
 import java.awt.event.ActionEvent;
@@ -22,8 +24,14 @@ public class BuscarNumeroUI extends JDialog {
     JTextArea area;
     JScrollPane scroll;
 
-    public BuscarNumeroUI(JDialog f, boolean modal) {
+    String nombreBD;
+    ConsultasBD consultas;
+
+    public BuscarNumeroUI(JDialog f, boolean modal, String nombreBD) {
         super(f, modal);
+
+        this.nombreBD = nombreBD;
+        consultas = new ConsultasBD(nombreBD);
 
         Container c = getContentPane();
         setLayout(new FlowLayout());
@@ -79,6 +87,7 @@ public class BuscarNumeroUI extends JDialog {
 
         cerrar.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
+                consultas.cerrarConexion();
                 dispose();
             }
         });
@@ -89,25 +98,28 @@ public class BuscarNumeroUI extends JDialog {
     }
 
     public void buscarGanadores() {
+
         String numero = numeroT.getText().trim();
         String fecha = fechaT.getText().trim();
 
-        if (numero.length() != 4 || !esNumero(numero)) {avisoL.setText("El numero ganador debe tener 4 cifras.");
+        if (numero.length() != 4 || !esNumero(numero)) {
+            avisoL.setText("El numero ganador debe tener 4 cifras.");
             return;
         }
 
-        if (fecha.equals("")) {avisoL.setText("Ingrese la fecha.");
+        if (fecha.equals("")) {
+            avisoL.setText("Ingrese la fecha.");
             return;
         }
 
-        area.setText("");
+        String resultado = consultas.buscarNumero(numero, fecha);
 
-        avisoL.setText("Falta conectar la consulta a la BD.");
-
-        System.out.println("Buscar ganadores: " + numero + " - " + fecha);
+        area.setText(resultado);
+        avisoL.setText("Busqueda finalizada.");
     }
 
     public boolean esNumero(String dato) {
+
         for (int i = 0; i < dato.length(); i++) {
             if (!Character.isDigit(dato.charAt(i))) {
                 return false;

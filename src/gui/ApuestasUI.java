@@ -428,7 +428,7 @@ public class ApuestasUI extends JDialog {
             return;
         }
         
-        PremioMayorUI pm = new PremioMayorUI(nombreBD);
+        PremioMayorUI pm = new PremioMayorUI(null,true,nombreBD);
         
         pm.setSize(400,450);
         pm.setVisible(true);
@@ -458,7 +458,7 @@ public class ApuestasUI extends JDialog {
             return;
         }
         
-        new ResultadosUI(nombreBD);
+        new ResultadosUI(null,true,nombreBD);
     }
     
     

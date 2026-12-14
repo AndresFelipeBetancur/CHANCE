@@ -107,7 +107,9 @@ public class CrearUsuarioUI extends JDialog {
                 dispose();
 
             } else {
+
                 u = null;
+
                 Informacion in = new Informacion(null, true, "No se pudo crear al usuario.");
                 in.setSize(300,200);
                 in.setVisible(true);

@@ -99,8 +99,8 @@ public class CrearUsuarioUI extends JDialog {
             if (guardado == true) {
 
                 u.setCodigo(ub.getCodigoUsuario());
-
-                Informacion in = new Informacion(null, true, "El usuario se creo correctamente, su codigo es: " + ub.getCodigoUsuario());
+                cod = cod + 1;
+                Informacion in = new Informacion(null, true, "El usuario se creo correctamente, su codigo es: " + cod);
                 in.setSize(300,200);
                 in.setVisible(true);
 

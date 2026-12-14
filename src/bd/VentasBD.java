@@ -72,6 +72,27 @@ public class VentasBD extends Conexion {
         return 0;
     }
 
+    public double buscarImpuesto(int cifras) {
+
+        String sql = "SELECT impuesto FROM premio_peso WHERE cifras=?";
+
+        try {
+            PreparedStatement ps = c.prepareStatement(sql);
+            ps.setInt(1, cifras);
+
+            ResultSet rs = ps.executeQuery();
+
+            if (rs.next()) {
+                return rs.getDouble("impuesto");
+            }
+
+        } catch (Exception e) {
+            System.out.println("Error al buscar impuesto: " + e);
+        }
+
+        return 0;
+    }
+
    
     public boolean eliminarDetalle(int id) {
 

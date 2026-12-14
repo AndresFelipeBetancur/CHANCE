@@ -174,10 +174,10 @@ public class VentaUI extends JDialog {
     }
 
     public void agregarNumeros() {
-        String numerosTexto = numeroT.getText().trim();
-        String valoresTexto = valorT.getText().trim();
+        String numerosTexto = numeroT.getText();
+        String valoresTexto = valorT.getText();
 
-        if (numerosTexto.equals("") || valoresTexto.equals("")|| clienteT.getText().trim().equals("")) {avisoL.setText("Complete cliente, numeros y valores.");
+        if (numerosTexto.equals("") || valoresTexto.equals("")|| clienteT.getText().equals("")) {avisoL.setText("Complete cliente, numeros y valores.");
             return;
         }
 
@@ -195,8 +195,8 @@ public class VentaUI extends JDialog {
         int[] valoresNumericos = new int[valores.length];
 
         for (int i = 0; i < numeros.length; i++) {
-            numeros[i] = numeros[i].trim();
-            valores[i] = valores[i].trim();
+            numeros[i] = numeros[i];
+            valores[i] = valores[i];
 
             if (!(numeros[i].length() == 3 || numeros[i].length() == 4)|| !esNumero(numeros[i])) {avisoL.setText("Cada numero debe tener 3 o 4 cifras.");
                 return;
@@ -229,7 +229,7 @@ public class VentaUI extends JDialog {
 
         for (int i = 0; i < numeros.length; i++) {
 
-            int impuesto = 0;
+            int impuesto = (int) (valoresNumericos[i] * ventas.buscarImpuesto(numeros[i].length()) / 100);
 
             int id = ventas.agregarDetalle(
                 factura,
@@ -328,7 +328,7 @@ public class VentaUI extends JDialog {
 
     public void guardarVenta() {
 
-        if (clienteT.getText().trim().equals("") || modelo.getRowCount() == 0) {
+        if (clienteT.getText().equals("") || modelo.getRowCount() == 0) {
             avisoL.setText("Ingrese el cliente y agregue numeros.");
             return;
         }

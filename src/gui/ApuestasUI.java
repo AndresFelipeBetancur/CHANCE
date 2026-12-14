@@ -12,15 +12,17 @@ import javax.swing.JDialog;
 import javax.swing.JMenu;
 import javax.swing.JMenuBar;
 import javax.swing.JMenuItem;
+import premios.Ganadores;
 
 import usuarios.Usuario;
+import premios.Premio;
 
 public class ApuestasUI extends JDialog {
     
     JMenuBar barra;
     JMenu baseD, usuario, venta, busqueda, cuadre, logeo, premios;
-    JMenuItem crearB,eliminarB,crearU,modificarU,vender,busquef,busquen,cuadreC,abrirS,cerrarS;
-    JMenuItem premio, premioMayor;
+    JMenuItem crearB,eliminarB,crearU,modificarU,vender,busquef,busquen,cuadreC,abrirS,cerrarS, premio, premioMayor, resultados;;
+
     
     boolean log = false;
     int usuarioIniciado = -1;
@@ -31,6 +33,8 @@ public class ApuestasUI extends JDialog {
     String nombreBD = "";
     
     ArrayList <Usuario> usuarios = new ArrayList<Usuario>();
+    ArrayList <Premio> premiosA = new ArrayList<Premio>();
+    ArrayList <Ganadores> ganadores = new ArrayList<Ganadores>();
     
     public ApuestasUI() {
         setSize(500,200);
@@ -63,6 +67,8 @@ public class ApuestasUI extends JDialog {
         premios = new JMenu("Premios");
         premio = new JMenuItem("Premio");
         premioMayor = new JMenuItem("Premio Mayor");
+        resultados = new JMenuItem("Resultados");
+        
         
         logeo = new JMenu("Logeo");
         abrirS = new JMenuItem("Abrir sesion");
@@ -74,6 +80,7 @@ public class ApuestasUI extends JDialog {
         barra.add(busqueda);
         barra.add(cuadre);
         barra.add(logeo);
+        barra.add(premios);
         
         baseD.add(crearB);
         baseD.add(eliminarB);
@@ -89,6 +96,11 @@ public class ApuestasUI extends JDialog {
         
         logeo.add(abrirS);
         logeo.add(cerrarS);
+    
+        premios.add(premio);
+        premios.add(premioMayor);
+        premios.add(resultados);
+        
         
         setVisible(true);
         
@@ -132,49 +144,55 @@ public class ApuestasUI extends JDialog {
             }
         });
         
-         // Evento para realizar ventas
+         
         vender.addActionListener(new ActionListener(){
             public void actionPerformed(ActionEvent e) {
                 abrirVentas();
             }
         });
         
-        // Evento para buscar facturas
+        
         busquef.addActionListener(new ActionListener(){
             public void actionPerformed(ActionEvent e) {
                 abrirBuscarFactura();
             }
         });
         
-        // Evento para buscar numeros
+        
         busquen.addActionListener(new ActionListener(){
             public void actionPerformed(ActionEvent e) {
                 abrirBuscarNumero();
             }
         });
         
-        // Evento para el cuadre de caja
+        
         cuadreC.addActionListener(new ActionListener(){
             public void actionPerformed(ActionEvent e) {
                 abrirCuadreCaja();
             }
         });
         
-        // Evento para configurar premios
+        
         premio.addActionListener(new ActionListener(){
             public void actionPerformed(ActionEvent e) {
                 abrirPremio();
             }
         });
         
-        // Evento para premio mayor
+        
         premioMayor.addActionListener(new ActionListener(){
             public void actionPerformed(ActionEvent e) {
                 abrirPremioMayor();
             }
         });
         
-   
+        resultados.addActionListener(new ActionListener(){
+            public void actionPerformed(ActionEvent e) {
+                abrirResultados();
+            }
+        });
+        
+        
     }
     
     public void funcionInicial() {
@@ -298,6 +316,10 @@ public class ApuestasUI extends JDialog {
    
     public void abrirVentas() {
         
+        if (inicio == false) {
+            funcionInicial();
+        }
+        
         if (log == false) {
             Informacion in = new Informacion(null,true,"Primero debe abrir sesion.");
             in.setSize(250,200);
@@ -313,6 +335,17 @@ public class ApuestasUI extends JDialog {
     
     public void abrirBuscarFactura() {
         
+        if (inicio == false) {
+            funcionInicial();
+        }
+        
+        if (log == false) {
+            Informacion in = new Informacion(null,true,"Primero debe abrir sesion.");
+            in.setSize(250,200);
+            in.setVisible(true);
+            return;
+        }
+        
         BuscarFacturaUI bf = new BuscarFacturaUI(this,true);
         bf.setSize(500,400);
         bf.setVisible(true);
@@ -320,6 +353,17 @@ public class ApuestasUI extends JDialog {
     
     
     public void abrirBuscarNumero() {
+        
+        if (inicio == false) {
+            funcionInicial();
+        }
+        
+        if (log == false) {
+            Informacion in = new Informacion(null,true,"Primero debe abrir sesion.");
+            in.setSize(250,200);
+            in.setVisible(true);
+            return;
+        }
         
         BuscarNumeroUI bn = new BuscarNumeroUI(this,true);
         bn.setSize(500,400);
@@ -329,6 +373,17 @@ public class ApuestasUI extends JDialog {
     
     public void abrirCuadreCaja() {
         
+        if (inicio == false) {
+            funcionInicial();
+        }
+        
+        if (log == false) {
+            Informacion in = new Informacion(null,true,"Primero debe abrir sesion.");
+            in.setSize(250,200);
+            in.setVisible(true);
+            return;
+        }
+        
         CuadreCajaUI cc = new CuadreCajaUI(this,true);
         cc.setSize(400,300);
         cc.setVisible(true);
@@ -337,21 +392,74 @@ public class ApuestasUI extends JDialog {
    
     public void abrirPremio() {
         
-        Premio p = new Premio();
-        p.setSize(350,300);
-        p.setVisible(true);
+        if (inicio == false) {
+            funcionInicial();
+        }
+        
+        if (log == false) {
+            Informacion in = new Informacion(null,true,"Primero debe abrir sesion.");
+            in.setSize(250,200);
+            in.setVisible(true);
+            return;
+        }
+        
+        PremioUI pr = new PremioUI(nombreBD);
+        pr.setSize(350,300);
+        pr.setVisible(true);
+        
+        if (pr.p != null) {
+
+                premiosA.add(pr.p);
+                
+        }
+        
     }
     
     
     public void abrirPremioMayor() {
         
-        PremioMayorUI pm = new PremioMayorUI();
+        if (inicio == false) {
+            funcionInicial();
+        }
+        
+        if (log == false) {
+            Informacion in = new Informacion(null,true,"Primero debe abrir sesion.");
+            in.setSize(250,200);
+            in.setVisible(true);
+            return;
+        }
+        
+        PremioMayorUI pm = new PremioMayorUI(nombreBD);
+        
         pm.setSize(400,450);
         pm.setVisible(true);
+        
+        if (pm.ganador != null) {
+
+            ganadores.add(pm.ganador);
+                
+            }
+        
     }
     
     public void cerrarSesionU () {
         log = false;
+    }
+    
+        public void abrirResultados() {
+        
+        if (inicio == false) {
+            funcionInicial();
+        }
+        
+        if (log == false) {
+            Informacion in = new Informacion(null,true,"Primero debe abrir sesion. ");
+            in.setSize(250,200);
+            in.setVisible(true);
+            return;
+        }
+        
+        new ResultadosUI(nombreBD);
     }
     
     

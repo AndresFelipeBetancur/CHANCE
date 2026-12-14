@@ -2,18 +2,21 @@ package gui;
 import java.awt.*;
 import java.awt.event.*;
 import javax.swing.*;
+import premios.Premio;
+import bd.Premiobd;
 
-public class Premio extends JDialog implements ActionListener {
 
+public class PremioUI extends JDialog {
+    
+    Premio p;
+    
     Container c;
-
     JLabel tituloL, premio3L, premio4L, impuesto3L, impuesto4L, avisoL;
-
     JTextField premio3T, premio4T, impuesto3T, impuesto4T;
 
     JButton guardarB, cerrarB;
 
-    public Premio() {
+    public PremioUI(String nombre) {
 
         setTitle("Configuracion de premios");
         setSize(350, 300);
@@ -58,25 +61,32 @@ public class Premio extends JDialog implements ActionListener {
         c.add(cerrarB);
 
         c.add(avisoL);
-
-        guardarB.addActionListener(this);
-        cerrarB.addActionListener(this);
+        
+        guardarB.addActionListener(new ActionListener() {
+            
+            public void actionPerformed(ActionEvent e) {
+               guardarPremios(nombre,premio3T,premio4T,impuesto3T,impuesto4T);
+               
+           } 
+        });
+        
+        
+        cerrarB.addActionListener(new ActionListener() {
+            
+            public void actionPerformed(ActionEvent e) {
+               dispose();
+               
+           } 
+        });
+        
+       
 
         setVisible(true);
     }
 
-    public void actionPerformed(ActionEvent e) {
+    
 
-        if (e.getSource() == guardarB) {
-            guardarPremios();
-        }
-
-        if (e.getSource() == cerrarB) {
-            dispose();
-        }
-    }
-
-    public void guardarPremios() {
+    public void guardarPremios(String nombre, JTextField premio3T, JTextField premio4T, JTextField impuesto3T, JTextField impuesto4T) {
 
         String p3 = premio3T.getText().trim();
         String p4 = premio4T.getText().trim();
@@ -103,22 +113,33 @@ public class Premio extends JDialog implements ActionListener {
                 return;
             }
 
-            if (impuesto3 < 0 || impuesto3 > 100
-                    || impuesto4 < 0 || impuesto4 > 100) {
+            if (impuesto3 < 0 || impuesto3 > 100 || impuesto4 < 0 || impuesto4 > 100) {
 
                 avisoL.setText("El impuesto debe estar entre 0 y 100.");
                 return;
+                
             }
 
             
-
-            avisoL.setText("Premios guardados correctamente.");
-
-            System.out.println("Premio 3 cifras: " + premio3);
-            System.out.println("Premio 4 cifras: " + premio4);
-
-            System.out.println("Impuesto 3 cifras: " + impuesto3);
-            System.out.println("Impuesto 4 cifras: " + impuesto4);
+            
+            p = new Premio();
+            p.setNumero3((int)premio3);
+            p.setNumero4((int)premio4);
+            p.setNumero3((int)impuesto3);
+            p.setNumero4((int)impuesto4);
+            
+            Premiobd pb = new Premiobd(nombre);
+            
+            pb.guardarPremio(p);
+            
+            Informacion in = new Informacion(null, true, "Premios guardados correctamente \n "+" Premio 3 cifras: " + premio3+"\n"+" Premio 4 cifras: " + premio4+" Impuesto 3 cifras: " + impuesto3+"\n"+
+            " Impuesto 4 cifras: " + impuesto4);
+            
+            
+            in.setSize(800,200);
+            in.setVisible(true);
+            
+            
 
         } catch (NumberFormatException ex) {
 

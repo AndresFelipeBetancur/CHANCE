@@ -72,43 +72,52 @@ public class CrearUsuarioUI extends JDialog {
     
     
     public void Guardar (int cod, JTextField nomT, JTextField apeT, JTextField usuarioT, JTextField contraseñaT,String nombreBD) {
-        
+
         boolean bandera = true;
-        
+
         String nombre = nomT.getText();
         String apellido = apeT.getText();
         String usuario = usuarioT.getText();
         String contraseña = contraseñaT.getText();
-        
+
         if (nombre.length() < 1 || apellido.length() < 1 || usuario.length() < 1 || contraseña.length() < 1) {
             bandera = false;
         }
-        
+
         if (bandera == true) {
+
             u = new Usuario();
-            u.setCodigo(cod);
             u.setNombre(nombre);
             u.setApellidos(apellido);
             u.setUsuario(usuario);
             u.setContraseña(contraseña);
 
             Usuariobd ub = new Usuariobd(nombreBD);
-            ub.guardarUsuario(u);
 
-            Informacion in = new Informacion(null, true, "El usuario se creo correctamente, su codigo es: "+cod+1);
-            in.setSize(300,200);
-            in.setVisible(true);
+            boolean guardado = ub.guardarUsuario(u);
 
-            dispose();
+            if (guardado == true) {
+
+                u.setCodigo(ub.getCodigoUsuario());
+
+                Informacion in = new Informacion(null, true, "El usuario se creo correctamente, su codigo es: " + ub.getCodigoUsuario());
+                in.setSize(300,200);
+                in.setVisible(true);
+
+                dispose();
+
+            } else {
+                u = null;
+                Informacion in = new Informacion(null, true, "No se pudo crear al usuario.");
+                in.setSize(300,200);
+                in.setVisible(true);
+            }
+
         } else {
+
             Informacion in = new Informacion(null, true, "No se pudo crear al usuario..");
             in.setSize(300,200);
             in.setVisible(true);
         }
-        
-        
-        
-        
-        
     }
 }

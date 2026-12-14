@@ -25,23 +25,32 @@ public class Usuariobd extends Conexion {
         return codigoUsuario;
     }
     
-    public void guardarUsuario(Usuario usuario) {
-        String sql = "INSERT INTO usuario(codigo,nombre,apellidos,usuario,contrasena) VALUES(?,?,?,?,?)";
-        PreparedStatement ps = null;
+    public boolean guardarUsuario(Usuario usuario) {
+
+        String sql = "INSERT INTO usuario(nombre,apellidos,usuario,contrasena) VALUES(?,?,?,?)";
+
         try {
-            ps = c.prepareCall(sql);
-            ps.setInt(1, usuario.getCodigo());
-            ps.setString(2, usuario.getNombre());
-            ps.setString(3, usuario.getApellidos());
-            ps.setString(4, usuario.getUsuario());
-            ps.setString(5, usuario.getContraseña());
+            PreparedStatement ps = c.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
+
+            ps.setString(1, usuario.getNombre());
+            ps.setString(2, usuario.getApellidos());
+            ps.setString(3, usuario.getUsuario());
+            ps.setString(4, usuario.getContraseña());
+
             ps.executeUpdate();
-            c.close();
-            
+
+            ResultSet rs = ps.getGeneratedKeys();
+
+            if (rs.next()) {
+                codigoUsuario = rs.getInt(1);
+            }
+
+            return true;
+
         } catch(Exception e) {
-            System.out.println("Error "+e);
+            System.out.println("Error al guardar usuario: " + e);
+            return false;
         }
-        
     }
     
     public void buscarUsuario(Usuario usuario, JTextField codT,JTextField nomT, JTextField apeT, JTextField usuarioT, JTextField contraseñaT) {

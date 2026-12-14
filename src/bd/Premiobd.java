@@ -23,7 +23,7 @@ public class Premiobd extends Conexion {
         c = conectar(nombre);
     }
     
-    public void guardarPremio(Premio premio) {
+    public void guardarPremio(premios.Premio premio) {
         
         try {
             

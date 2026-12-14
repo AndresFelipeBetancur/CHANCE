@@ -346,7 +346,7 @@ public class ApuestasUI extends JDialog {
             return;
         }
         
-        BuscarFacturaUI bf = new BuscarFacturaUI(this,true);
+        BuscarFacturaUI bf = new BuscarFacturaUI(this,true,nombreBD);
         bf.setSize(500,400);
         bf.setVisible(true);
     }
@@ -365,7 +365,7 @@ public class ApuestasUI extends JDialog {
             return;
         }
         
-        BuscarNumeroUI bn = new BuscarNumeroUI(this,true);
+        BuscarNumeroUI bn = new BuscarNumeroUI(this,true,nombreBD);
         bn.setSize(500,400);
         bn.setVisible(true);
     }
@@ -384,7 +384,7 @@ public class ApuestasUI extends JDialog {
             return;
         }
         
-        CuadreCajaUI cc = new CuadreCajaUI(this,true);
+        CuadreCajaUI cc = new CuadreCajaUI(this,true,nombreBD);
         cc.setSize(400,300);
         cc.setVisible(true);
     }

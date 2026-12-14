@@ -16,6 +16,7 @@ import javax.swing.JDialog;
 import javax.swing.JLabel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
+import javax.swing.JTextArea;
 import javax.swing.JTextField;
 import javax.swing.table.DefaultTableModel;
 
@@ -29,17 +30,21 @@ public class VentaUI extends JDialog {
 
     JButton agregar, eliminar, guardar, cerrar;
 
-    JTable tabla;
+    JTextArea area;
     DefaultTableModel modelo;
     JScrollPane scroll;
     String nombreBD;
     int codigoVendedor;
+    VentasBD ventas;
+    int factura = 0;
+    boolean ventaGuardada = false;
 
     public VentaUI(JDialog f, boolean modal, int cod, String nombreBD) {
         super(f, modal);
 
         codigoVendedor = cod;
         this.nombreBD = nombreBD;
+        ventas = new VentasBD(nombreBD);
         Container c = getContentPane();
         setLayout(new FlowLayout());
 
@@ -67,11 +72,12 @@ public class VentaUI extends JDialog {
         modelo.addColumn("Numero");
         modelo.addColumn("Valor");
         modelo.addColumn("Impuesto");
-        modelo.addColumn("Eliminar");
+        modelo.addColumn("ID");
 
-        tabla = new JTable(modelo);
-        scroll = new JScrollPane(tabla);
-        scroll.setPreferredSize(new java.awt.Dimension(440, 150));
+        area = new JTextArea(10, 35);
+        area.setEditable(false);
+        
+        scroll = new JScrollPane(area,JScrollPane.VERTICAL_SCROLLBAR_ALWAYS,JScrollPane.HORIZONTAL_SCROLLBAR_ALWAYS);
 
         subtotalL = new JLabel("Subtotal");
         subtotalT = new JTextField("0", 10);
@@ -146,6 +152,11 @@ public class VentaUI extends JDialog {
 
         cerrar.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
+                if (factura != 0 && ventaGuardada == false) {
+                    ventas.cancelarVenta(factura);
+                }
+
+                ventas.cerrarConexion();
                 dispose();
             }
         });
@@ -201,19 +212,66 @@ public class VentaUI extends JDialog {
                 return;
             }
         }
+        if (factura == 0) {
+            factura = ventas.iniciarVenta(
+                fechaT.getText(),
+                horaT.getText(),
+                clienteT.getText(),
+                codigoVendedor
+            );
 
-        for (int i = 0; i < numeros.length; i++) {int impuesto = 0;
-
-            modelo.addRow(new Object[] {numeros[i], valoresNumericos[i], impuesto, Boolean.FALSE});
+            if (factura == 0) {
+                avisoL.setText("Error al crear la factura.");
+                return;
+            }
         }
+
+
+        for (int i = 0; i < numeros.length; i++) {
+
+            int impuesto = 0;
+
+            int id = ventas.agregarDetalle(
+                factura,
+                numeros[i],
+                valoresNumericos[i],
+                impuesto
+            );
+
+            if (id != 0) {
+                modelo.addRow(new Object[] {
+                    numeros[i],
+                    valoresNumericos[i],
+                    impuesto,
+                    id
+                });
+            } else {
+                avisoL.setText("Error al guardar uno de los numeros.");
+            }
+        }
+
 
         numeroT.setText("");
         valorT.setText("");
-
+        actualizarArea();
         avisoL.setText("Numeros agregados.");
         calcularTotales();
     }
+    
+    public void actualizarArea() {
+        area.setText("");
 
+        area.append("Numero       Valor      Impuesto\n");
+        area.append("---------------------------------\n");
+
+        for (int i = 0; i < modelo.getRowCount(); i++) {
+            area.append(
+                modelo.getValueAt(i, 0) + "          " +
+                modelo.getValueAt(i, 1) + "          " +
+                modelo.getValueAt(i, 2) + "\n"
+            );
+        }
+    }
     public boolean esNumero(String dato) {
         if (dato.length() == 0) {
             return false;
@@ -229,14 +287,29 @@ public class VentaUI extends JDialog {
     }
 
     public void eliminarNumeros() {
-        for (int i = modelo.getRowCount() - 1; i >= 0; i--) {Object seleccionado = modelo.getValueAt(i, 3);
-
-            if (Boolean.TRUE.equals(seleccionado)) {modelo.removeRow(i);
-            }
+        if (modelo.getRowCount() == 0) {
+            avisoL.setText("No hay numeros para eliminar.");
+            return;
         }
 
-        calcularTotales();
-        avisoL.setText("Filas seleccionadas eliminadas.");
+        int fila = modelo.getRowCount() - 1;
+
+        int id = Integer.parseInt(
+            modelo.getValueAt(fila, 3).toString()
+        );
+
+        if (ventas.eliminarDetalle(id)) {
+
+            modelo.removeRow(fila);
+
+            actualizarArea();
+            calcularTotales();
+
+            avisoL.setText("Numero eliminado de la base de datos.");
+
+        } else {
+            avisoL.setText("No se pudo eliminar el numero.");
+        }
     }
 
     public void calcularTotales() {
@@ -254,27 +327,28 @@ public class VentaUI extends JDialog {
     }
 
     public void guardarVenta() {
-        if (clienteT.getText().trim().equals("")|| modelo.getRowCount() == 0) {avisoL.setText("Ingrese el cliente y agregue numeros.");
+
+        if (clienteT.getText().trim().equals("") || modelo.getRowCount() == 0) {
+            avisoL.setText("Ingrese el cliente y agregue numeros.");
             return;
         }
 
-        VentasBD ventas = new VentasBD(nombreBD);
-
-        boolean guardado = ventas.guardarVenta(
-            fechaT.getText(),
-            horaT.getText(),
-            clienteT.getText(),
-            codigoVendedor,
-            modelo,
+        boolean guardado = ventas.actualizarTotales(
+            factura,
             Integer.parseInt(subtotalT.getText()),
             Integer.parseInt(impuestoT.getText()),
             Integer.parseInt(totalT.getText())
         );
 
         if (guardado) {
+
+            ventaGuardada = true;
+            ventas.cerrarConexion();
+
             avisoL.setText("Venta guardada correctamente.");
+
         } else {
-            avisoL.setText("Error al guardar la venta. Revise la consola.");
+            avisoL.setText("Error al actualizar la factura.");
         }
-    }
+}
 }

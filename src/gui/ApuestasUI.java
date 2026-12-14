@@ -261,9 +261,8 @@ public class ApuestasUI extends JDialog {
             cu.setSize(400,400);
             cu.setVisible(true);
             if (cu.u != null) {
-
                 usuarios.add(cu.u);
-                cod = cod + 1;
+                cod = cu.u.getCodigo() + 1;
             }
         }
         
